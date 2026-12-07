@@ -14,7 +14,7 @@ jobs:
 
       - name: Install Godot 3.5.3
         run: |
-          wget -q https://downloads.tuxfamily.org/godotengine/3.5.3/Godot_v3.5.3-stable_linux_headless.64.zip
+          wget -q https://github.com/godotengine/godot/releases/download/3.5.3-stable/Godot_v3.5.3-stable_linux_headless.64.zip
           unzip -q Godot_v3.5.3-stable_linux_headless.64.zip
           chmod +x Godot_v3.5.3-stable_linux_headless.64
           mv Godot_v3.5.3-stable_linux_headless.64 /usr/local/bin/godot
