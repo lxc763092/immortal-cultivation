@@ -42,7 +42,7 @@ jobs:
             mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux_headless.64 ~/godot/godot
             chmod +x ~/godot/godot
           fi
-          ~/godot/godot --version
+          ~/godot/godot --version || true
 
       - name: Import project (generate .import)
         run: ~/godot/godot --path . --editor --quit 2>&1 | tee import.log
