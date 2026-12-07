@@ -8,6 +8,8 @@
 
 ![主世界](assets/docs/screenshot_world.png)
 
+![战斗](assets/docs/screenshot_battle.png)
+
 ![主菜单](assets/docs/screenshot_menu.png)
 
 ## 世界观：三层宇宙

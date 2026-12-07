@@ -13,6 +13,7 @@ var dialogue_manager: Node
 var hud: Control = null
 var popup: ColorRect = null
 var _near_npc_id: String = ""
+var _combat_ui: Control = null
 var _near_npc_name: String = ""
 
 func _ready() -> void:
@@ -20,6 +21,8 @@ func _ready() -> void:
 	dialogue_manager = get_node("/root/DialogueManager")
 	get_node("/root/EventBus").encounter_triggered.connect(_on_encounter_triggered)
 	dialogue_manager.dialogue_started.connect(_on_dialogue_started)
+	get_node("/root/CombatManager").battle_started.connect(_on_battle_started)
+	get_node("/root/CombatManager").battle_ended.connect(_on_battle_ended)
 	player.position = Vector2(480, 360)
 	hud = preload("res://scenes/ui/HUD.tscn").instantiate()
 	ui_layer.add_child(hud)
@@ -126,6 +129,21 @@ func _close_popup() -> void:
 		popup.queue_free()
 	popup = null
 
+func _on_battle_started(enemy_id: String) -> void:
+	if _combat_ui != null:
+		return
+	_combat_ui = preload("res://scenes/ui/CombatUI.tscn").instantiate()
+	ui_layer.add_child(_combat_ui)
+	if hud != null:
+		hud.set_prompt("")
+
+func _on_battle_ended(result: String) -> void:
+	if _combat_ui != null and is_instance_valid(_combat_ui):
+		_combat_ui.queue_free()
+	_combat_ui = null
+	if hud != null:
+		hud.show_objective("战斗结束：%s" % result, 3.0)
+
 func _on_dialogue_started(_npc_id: String) -> void:
 	if hud != null:
 		hud.set_prompt("")
@@ -135,6 +153,8 @@ func _on_dialogue_started(_npc_id: String) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and _near_npc_id != "":
 		dialogue_manager.start_dialogue(_near_npc_id)
+	if event.is_action_pressed("ui_accept") and _near_npc_id == "" and _combat_ui == null:
+		get_node("/root/CombatManager").start_battle("山野妖兽", 1)
 	if event.is_action_pressed("ui_cancel"):
 		get_node("/root/SaveManager").save_game()
 		if hud != null:

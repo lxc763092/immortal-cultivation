@@ -12,6 +12,7 @@ func _init() -> void:
 	var scene_path: String = args[0]
 	var out_path: String = args[1]
 	var frames: int = int(args[2]) if args.size() > 2 else 40
+	var action: String = args[3] if args.size() > 3 else ""
 	var packed := load(scene_path)
 	if packed == null:
 		print("SHOT_FAIL 无法加载 ", scene_path)
@@ -19,6 +20,9 @@ func _init() -> void:
 		return
 	var inst = packed.instantiate()
 	root.add_child(inst)
+	if action == "battle":
+		await process_frame
+		root.get_node("/root/CombatManager").start_battle("山野妖兽", 1)
 	for i in range(frames):
 		await process_frame
 	var img := root.get_texture().get_image()

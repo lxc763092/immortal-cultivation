@@ -6,7 +6,7 @@ extends Control
 @onready var enemy_hp: ProgressBar = $EnemyPanel/EnemyHP
 @onready var player_hp: ProgressBar = $PlayerPanel/PlayerHP
 @onready var player_mp: ProgressBar = $PlayerPanel/PlayerMP
-@onready var battle_log: RichTextLabel = $BattleLog
+@onready var battle_log: RichTextLabel = $LogPanel/BattleLog
 @onready var action_buttons: HBoxContainer = $PlayerPanel/ActionButtons
 
 var combat_manager: Node
@@ -21,7 +21,10 @@ func _ready() -> void:
 	$PlayerPanel/ActionButtons/SpiritBtn.pressed.connect(_on_spirit)
 	$PlayerPanel/ActionButtons/BloodBtn.pressed.connect(_on_blood)
 	$PlayerPanel/ActionButtons/FleeBtn.pressed.connect(_on_flee)
-	hide()
+	if combat_manager.in_battle:
+		_on_battle_started(str(combat_manager.enemy_id))
+	else:
+		hide()
 
 func _on_battle_started(id: String) -> void:
 	enemy_name.text = id
