@@ -1,12 +1,11 @@
 extends Node
 
-# 炼丹管理器
+# 炼丹管理器（GDScript 3 语法）
 
 signal alchemy_started(recipe_id)
-signal alchemy_completed(result, quality)
+signal alchemy_completed(pill_id, quality)
 signal recipe_learned(recipe_id)
 
-# 配方数据库
 var recipes = {
     "healing_pill": {
         "name": "回春丹",
@@ -38,10 +37,8 @@ var recipes = {
     }
 }
 
-# 玩家拥有的配方
 var learned_recipes = ["healing_pill"]
 
-# 材料库存
 var materials = {
     "spirit_herb": 10,
     "moon_flower": 3,
@@ -52,27 +49,27 @@ var materials = {
     "corpse_root": 0
 }
 
-# 丹药库存
 var pills = {}
 
-# 炼制状态
 var is_alchemizing = false
 var current_recipe = ""
 var alchemy_progress = 0.0
 
 func learn_recipe(recipe_id):
-    if recipe_id in recipes and not (recipe_id in learned_recipes):
+    if recipes.has(recipe_id) and not learned_recipes.has(recipe_id):
         learned_recipes.append(recipe_id)
         emit_signal("recipe_learned", recipe_id)
         return true
     return false
 
 func can_craft(recipe_id):
-    if not (recipe_id in learned_recipes):
+    if not learned_recipes.has(recipe_id):
         return false
-    var recipe = recipes[recipe_id]
-    for mat in recipe["materials"]:
-        if materials.get(mat, 0) < recipe["materials"][mat]:
+    if not recipes.has(recipe_id):
+        return false
+    var mats = recipes[recipe_id]["materials"]
+    for mat in mats.keys():
+        if int(materials.get(mat, 0)) < int(mats[mat]):
             return false
     return true
 
@@ -90,22 +87,20 @@ func start_alchemy(recipe_id):
 func update_alchemy(delta, skill_level=1):
     if not is_alchemizing:
         return
-    var recipe = recipes[current_recipe]
     var speed = 0.5 + skill_level * 0.1
     alchemy_progress += delta * speed
     if alchemy_progress >= 1.0:
-        _complete_alchemy(recipe)
+        _complete_alchemy(recipes[current_recipe])
 
 func _complete_alchemy(recipe):
-    # 消耗材料
-    for mat in recipe["materials"]:
-        materials[mat] -= recipe["materials"][mat]
-    # 计算品质
-    var quality = recipe["base_quality"] + randi() % 20 - 10
-    quality = clamp(quality, 1, 100)
-    # 添加丹药
+    var mats = recipe["materials"]
+    for mat in mats.keys():
+        materials[mat] = int(materials.get(mat, 0)) - int(mats[mat])
+    var quality = int(recipe["base_quality"]) + randi() % 20 - 10
+    quality = int(clamp(quality, 1, 100))
     var pill_id = recipe["result"]
-    pills[pill_id] = pills.get(pill_id, 0) + 1
+    pills[pill_id] = int(pills.get(pill_id, 0)) + 1
+    get_node("/root/InventoryManager").add_item(pill_id, 1)
     is_alchemizing = false
     current_recipe = ""
     alchemy_progress = 0.0
@@ -129,5 +124,6 @@ func get_alchemy_state():
 func get_recipe_list():
     var result = []
     for rid in learned_recipes:
-        result.append({"id": rid, "name": recipes[rid]["name"], "can_craft": can_craft(rid)})
+        if recipes.has(rid):
+            result.append({"id": rid, "name": recipes[rid]["name"], "can_craft": can_craft(rid)})
     return result

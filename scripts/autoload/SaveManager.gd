@@ -1,42 +1,68 @@
 extends Node
 
+# 存档管理器（带版本迁移）
+
 const SAVE_PATH = "user://save_game.json"
+const SAVE_VERSION = 2
+
+signal save_completed(ok)
+signal load_completed(ok)
+
+func has_save():
+    var file = File.new()
+    return file.file_exists(SAVE_PATH)
 
 func save_game():
     var gs = get_node("/root/GameState")
-    var data = {
-        "realm": gs.realm,
-        "sub_realm": gs.sub_realm,
-        "identity_level": gs.identity_level,
-        "morality": gs.morality,
-        "ling_power": gs.ling_power,
-        "blood_power": gs.blood_power,
-        "current_location": gs.current_location,
-        "timestamp": OS.get_unix_time()
-    }
+    var data = gs.to_dict()
+    data["version"] = SAVE_VERSION
+    data["timestamp"] = OS.get_unix_time()
     var file = File.new()
-    file.open(SAVE_PATH, File.WRITE)
-    if file.is_open():
+    var ok = false
+    if file.open(SAVE_PATH, File.WRITE) == OK:
         file.store_string(to_json(data))
         file.close()
+        ok = true
+    emit_signal("save_completed", ok)
+    return ok
 
 func load_game():
-    var gs = get_node("/root/GameState")
     var file = File.new()
     if not file.file_exists(SAVE_PATH):
+        emit_signal("load_completed", false)
         return false
-    file.open(SAVE_PATH, File.READ)
-    if file.is_open():
-        var json = JSON.new()
-        var err = json.parse(file.get_as_text())
-        if err == OK:
-            var data = json.data
-            gs.realm = data.get("realm", 0)
-            gs.sub_realm = data.get("sub_realm", 0)
-            gs.identity_level = data.get("identity_level", 0)
-            gs.morality = data.get("morality", 100)
-            gs.ling_power = data.get("ling_power", 100.0)
-            gs.blood_power = data.get("blood_power", 0.0)
-            gs.current_location = data.get("current_location", "seven_mysteries")
-            return true
-    return false
+    if file.open(SAVE_PATH, File.READ) != OK:
+        emit_signal("load_completed", false)
+        return false
+    var text = file.get_as_text()
+    file.close()
+    var json = JSON.parse(text)
+    if json.error != OK:
+        emit_signal("load_completed", false)
+        return false
+    var data = json.result
+    if typeof(data) != TYPE_DICTIONARY:
+        emit_signal("load_completed", false)
+        return false
+    data = _migrate(data)
+    get_node("/root/GameState").from_dict(data)
+    emit_signal("load_completed", true)
+    return true
+
+func delete_save():
+    var dir = Directory.new()
+    if dir.file_exists(SAVE_PATH):
+        dir.remove(SAVE_PATH)
+
+func _migrate(data):
+    var v = int(data.get("version", 1))
+    if v < 2:
+        # v1 无战斗/经济字段，补默认值
+        data["player_hp"] = data.get("player_hp", 100)
+        data["player_hp_max"] = data.get("player_hp_max", 100)
+        data["player_mp"] = data.get("player_mp", 50)
+        data["player_mp_max"] = data.get("player_mp_max", 50)
+        data["spirit_stones"] = data.get("spirit_stones", 500)
+        data["exp"] = data.get("exp", 0)
+        data["version"] = 2
+    return data

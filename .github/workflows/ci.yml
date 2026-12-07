@@ -1,0 +1,68 @@
+name: Godot 3 CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  GODOT_VERSION: 3.5.3
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Static lint (Godot 3 syntax + JSON + autoload)
+        run: python3 tools/godot3_lint.py .
+
+      - name: Cache Godot
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux-headless
+
+      - name: Install Godot ${{ env.GODOT_VERSION }} (headless)
+        run: |
+          set -e
+          mkdir -p ~/godot
+          if [ ! -x ~/godot/godot ]; then
+            URL="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux_headless.64.zip"
+            for i in 1 2 3; do
+              wget -q "$URL" -O /tmp/godot.zip && break || sleep 5
+            done
+            unzip -q -o /tmp/godot.zip -d ~/godot
+            mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux_headless.64 ~/godot/godot
+            chmod +x ~/godot/godot
+          fi
+          ~/godot/godot --version
+
+      - name: Import project (generate .import)
+        run: ~/godot/godot --path . --editor --quit 2>&1 | tee import.log
+
+      - name: Assert no script errors on import
+        run: |
+          if grep -E "SCRIPT ERROR|Parse Error|Failed to load resource" import.log; then
+            echo "::error::导入阶段存在脚本/资源错误"; exit 1
+          fi
+
+      - name: Smoke test (singletons, data, scenes, combat, save)
+        run: |
+          ~/godot/godot --path . tests/SmokeTest.tscn --no-window 2>&1 | tee smoke.log
+          grep -q "SMOKE_PASS" smoke.log || { echo "::error::冒烟测试未通过"; exit 1; }
+
+      - name: Upload logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-logs
+          path: |
+            import.log
+            smoke.log

@@ -1,10 +1,10 @@
 extends Node
 
-# 背包/物品管理器
+# 背包/物品管理器（GDScript 3 语法）
 
 signal item_added(item_id, count)
 signal item_removed(item_id, count)
-signal inventory_full()
+signal inventory_full
 
 # 物品数据库
 var items = {
@@ -41,69 +41,65 @@ var equipment = {
 }
 
 func add_item(item_id, count=1):
-    if not (item_id in items):
+    if not items.has(item_id):
         return false
     var item = items[item_id]
-    var max_stack = item.get("stack", 99)
-    
-    if item_id in inventory:
-        var current = inventory[item_id]
+    var max_stack = int(item.get("stack", 99))
+    var remaining = count
+
+    if inventory.has(item_id):
+        var current = int(inventory[item_id])
         var space = max_stack - current
         if space <= 0:
             emit_signal("inventory_full")
             return false
-        var add = min(count, space)
-        inventory[item_id] += add
-        count -= add
-        if count > 0:
-            return add_item(item_id, count)
+        var add = int(min(remaining, space))
+        inventory[item_id] = current + add
+        remaining -= add
     else:
-        if len(inventory) >= max_slots:
+        if inventory.size() >= max_slots:
             emit_signal("inventory_full")
             return false
-        var add = min(count, max_stack)
+        var add = int(min(remaining, max_stack))
         inventory[item_id] = add
-        count -= add
-        if count > 0:
-            return add_item(item_id, count)
-    
-    emit_signal("item_added", item_id, count)
+        remaining -= add
+
+    emit_signal("item_added", item_id, count - remaining)
+    if remaining > 0:
+        return add_item(item_id, remaining)
     return true
 
 func remove_item(item_id, count=1):
-    if not (item_id in inventory):
+    if not inventory.has(item_id):
         return false
-    if inventory[item_id] < count:
+    if int(inventory[item_id]) < count:
         return false
-    inventory[item_id] -= count
-    if inventory[item_id] <= 0:
-        del inventory[item_id]
+    inventory[item_id] = int(inventory[item_id]) - count
+    if int(inventory[item_id]) <= 0:
+        inventory.erase(item_id)
     emit_signal("item_removed", item_id, count)
     return true
 
 func has_item(item_id, count=1):
-    return inventory.get(item_id, 0) >= count
+    return int(inventory.get(item_id, 0)) >= count
 
 func get_item_count(item_id):
-    return inventory.get(item_id, 0)
+    return int(inventory.get(item_id, 0))
 
 func equip(item_id):
-    if not (item_id in items):
+    if not items.has(item_id):
         return false
     var item = items[item_id]
-    if item["type"] == "weapon":
-        equipment["weapon"] = item_id
-    elif item["type"] == "armor":
-        equipment["armor"] = item_id
-    elif item["type"] == "accessory":
-        equipment["accessory"] = item_id
+    var t = item["type"]
+    if t == "weapon" or t == "armor" or t == "accessory":
+        equipment[t] = item_id
     else:
         return false
     remove_item(item_id, 1)
     return true
 
 func unequip(slot):
-    if equipment.get(slot) == null:
+    if not equipment.has(slot) or equipment[slot] == null:
         return false
     var item_id = equipment[slot]
     equipment[slot] = null
@@ -116,18 +112,20 @@ func use_item(item_id):
     var item = items[item_id]
     if item["type"] != "pill":
         return false
-    # 应用效果
     var effect = item.get("effect", {})
-    if "hp" in effect:
-        get_node("/root/GameState").player_hp = min(get_node("/root/GameState").player_hp + effect["hp"], get_node("/root/GameState").player_hp_max)
-    if "mp" in effect:
-        get_node("/root/GameState").player_mp = min(get_node("/root/GameState").player_mp + effect["mp"], get_node("/root/GameState").player_mp_max)
+    var gs = get_node("/root/GameState")
+    if effect.has("hp"):
+        gs.player_hp = int(min(gs.player_hp + int(effect["hp"]), gs.player_hp_max))
+    if effect.has("mp"):
+        gs.player_mp = int(min(gs.player_mp + int(effect["mp"]), gs.player_mp_max))
+    if effect.has("blood_power"):
+        gs.blood_power = min(gs.blood_power + float(effect["blood_power"]), 100.0)
     remove_item(item_id, 1)
     return true
 
 func get_inventory_list():
     var result = []
-    for item_id in inventory:
+    for item_id in inventory.keys():
         result.append({
             "id": item_id,
             "name": items[item_id]["name"],

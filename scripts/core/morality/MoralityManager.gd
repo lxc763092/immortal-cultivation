@@ -1,4 +1,4 @@
-extends Reference
+extends Node
 
 var morality = 100
 signal morality_changed(new_value)

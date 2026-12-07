@@ -1,24 +1,35 @@
 {
-  shops: {
-    huangfeng_valley: {
-      name: 黄枫谷商会,
-      items: {
-        spirit_grass: {price: 10, stock: 100},
-        refining_ore: {price: 50, stock: 20},
-        pill_recipe: {price: 500, stock: 1}
+  "shops": {
+    "huangfeng_valley": {
+      "name": "黄枫谷商会",
+      "items": {
+        "spirit_herb": {"price": 10, "stock": 100},
+        "iron_sword": {"price": 120, "stock": 20},
+        "basic_manual": {"price": 500, "stock": 1}
       }
     },
-    luanxing_sea: {
-      name: 乱星海商会,
-      items: {
-        spirit_grass: {price: 25, stock: 50},
-        sea_pearl: {price: 80, stock: 10},
-        treasure_map: {price: 1000, stock: 1}
+    "luanxing_sea": {
+      "name": "乱星海商会",
+      "items": {
+        "spirit_herb": {"price": 25, "stock": 50},
+        "moon_flower": {"price": 30, "stock": 40},
+        "ancient_map": {"price": 1000, "stock": 1}
+      }
+    },
+    "black_market": {
+      "name": "黑市",
+      "items": {
+        "blood_flower": {"price": 20, "stock": 30},
+        "corpse_root": {"price": 25, "stock": 30},
+        "blood_pill": {"price": 80, "stock": 10}
       }
     }
   },
-  price_fluctuation: {
-    spirit_grass: {min: 5, max: 30, volatility: 0.2},
-    refining_ore: {min: 30, max: 80, volatility: 0.15}
+  "price_fluctuation": {
+    "spirit_herb": {"min": 5, "max": 30, "volatility": 0.2},
+    "moon_flower": {"min": 15, "max": 50, "volatility": 0.25},
+    "dragon_blood": {"min": 40, "max": 90, "volatility": 0.3},
+    "blood_flower": {"min": 12, "max": 40, "volatility": 0.35},
+    "corpse_root": {"min": 15, "max": 45, "volatility": 0.35}
   }
 }

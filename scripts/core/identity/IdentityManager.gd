@@ -1,4 +1,4 @@
-extends Reference
+extends Node
 
 const HUMAN = 0
 const BLOOD_AWAKENED = 1
