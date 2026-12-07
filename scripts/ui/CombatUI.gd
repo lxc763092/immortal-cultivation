@@ -37,6 +37,8 @@ func _on_battle_started(id: String) -> void:
 	show()
 
 func _on_battle_ended(result: String) -> void:
+	if result == "victory":
+		get_node("/root/AudioManager").play_sfx_name("victory")
 	battle_log.append_text("\n[b]战斗结束: " + result + "[/b]")
 	hide()
 
@@ -46,6 +48,7 @@ func _on_turn_changed(is_player_turn: bool) -> void:
 			btn.disabled = not is_player_turn
 
 func _on_damage_dealt(target: String, amount: int, damage_type: String) -> void:
+	get_node("/root/AudioManager").play_sfx_name("attack")
 	if target == "enemy":
 		enemy_hp.value = maxf(0, enemy_hp.value - amount)
 	else:

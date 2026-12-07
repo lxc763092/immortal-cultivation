@@ -6,6 +6,7 @@ config_version=5
 config/name="凡人修仙传：掌天瓶"
 config/description="李仲玄的修仙与不死之旅"
 run/main_scene="res://scenes/menus/MainMenu.tscn"
+config/icon="res://icon.png"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
@@ -28,6 +29,10 @@ IdentityManager="*res://scripts/core/identity/IdentityManager.gd"
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+
+[gui]
+
+theme/custom="res://assets/ui/theme/game_theme.tres"
 
 [input]
 

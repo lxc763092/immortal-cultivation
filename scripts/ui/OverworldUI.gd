@@ -55,6 +55,7 @@ func _show_encounter(encounter: Dictionary) -> void:
 		box.add_child(btn)
 
 func _on_choice_pressed(encounter: Dictionary, index: int) -> void:
+	get_node("/root/AudioManager").play_sfx_name("click")
 	var result: Dictionary = encounter_manager.resolve_choice(encounter, index)
 	_close_popup()
 	_show_result(result)

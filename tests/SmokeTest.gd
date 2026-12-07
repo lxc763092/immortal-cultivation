@@ -21,6 +21,8 @@ func _ready() -> void:
 	_test_scenes()
 	_test_combat()
 	_test_save()
+	_test_theme()
+	_test_audio()
 	print("=== 结果 ===")
 	print("检查项: %d，失败: %d" % [checks, failures.size()])
 	if failures.is_empty():
@@ -87,6 +89,26 @@ func _test_combat() -> void:
 	check(al.start_alchemy("healing_pill"), "开始炼丹")
 	al.update_alchemy(10.0, 5)
 	check(not al.is_alchemizing, "炼丹完成")
+
+func _test_theme() -> void:
+	print("[6] 主题与中文字体")
+	var theme: Theme = load("res://assets/ui/theme/game_theme.tres")
+	check(theme != null, "主题加载")
+	if theme == null:
+		return
+	var font: Font = theme.default_font
+	check(font != null, "主题默认字体")
+	if font != null:
+		for c in ["凡", "修", "仙", "仲", "玄"]:
+			check(font.has_char(c.unicode_at(0)), "字形 " + c)
+	var icon := load("res://icon.png")
+	check(icon != null, "应用图标加载")
+
+func _test_audio() -> void:
+	print("[7] 音频资源")
+	for p in ["res://assets/audio/bgm_main.wav", "res://assets/audio/sfx_click.wav",
+			"res://assets/audio/sfx_attack.wav", "res://assets/audio/sfx_victory.wav"]:
+		check(load(p) != null, "加载 " + p.get_file())
 
 func _test_save() -> void:
 	print("[5] 存读档")
