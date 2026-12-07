@@ -8,6 +8,7 @@ config/description="李仲玄的修仙与不死之旅"
 run/main_scene="res://scenes/menus/MainMenu.tscn"
 
 [autoload]
+CombatManager="*res://scripts/core/combat/CombatManager.gd"
 
 GameState="res://scripts/autoload/GameState.gd"
 EventBus="res://scripts/autoload/EventBus.gd"
