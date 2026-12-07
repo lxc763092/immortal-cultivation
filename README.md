@@ -36,7 +36,12 @@ design/    设计方案与部署方案          文档
 | M1 能进（新游戏→主世界→移动） | ✅ 待手动确认 |
 | M2 能玩（奇遇→战斗→背包→存档） | ✅ 自动化覆盖 |
 | M3 能看（正式美术 + UI 主题 + 音频） | ⬜ |
-| M4 能装（Android APK） | ⬜ |
+| M4 能装（Android APK） | ✅ v0.1.0 已出包并发布 |
+
+## 安装包
+- Release: https://github.com/lxc763092/immortal-cultivation/releases/tag/v0.1.0
+- CI 每次 push 也会产出 `xiuxian-debug-apk` artifact
+- 导出命令：`godot --headless --path . --export-debug "Android" build/xiuxian-debug.apk`
 
 ## 主角
 **李仲玄** — 双修互斥体系（灵力 / 血能），道德系统影响结局。
