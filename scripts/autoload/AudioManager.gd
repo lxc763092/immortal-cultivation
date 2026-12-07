@@ -14,6 +14,11 @@ var sfx_player: AudioStreamPlayer
 var _cache: Dictionary = {}
 
 func _ready() -> void:
+	_ensure_players()
+
+func _ensure_players() -> void:
+	if bgm_player != null and sfx_player != null:
+		return
 	bgm_player = AudioStreamPlayer.new()
 	bgm_player.bus = "Master"
 	bgm_player.volume_db = -12.0
@@ -23,6 +28,7 @@ func _ready() -> void:
 	add_child(sfx_player)
 
 func play_bgm_main() -> void:
+	_ensure_players()
 	var stream := _load_stream(BGM_MAIN)
 	if stream == null:
 		return
@@ -37,6 +43,7 @@ func stop_bgm() -> void:
 	bgm_player.stop()
 
 func play_sfx_name(sfx_name: String) -> void:
+	_ensure_players()
 	if not SFX_MAP.has(sfx_name):
 		return
 	var stream := _load_stream(str(SFX_MAP[sfx_name]))

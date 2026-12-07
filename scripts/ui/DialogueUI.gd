@@ -2,9 +2,9 @@ extends Control
 
 # 对话 UI 控制器（Godot 4）
 
-@onready var npc_name_label: Label = $Panel/NPCName
-@onready var dialogue_text: Label = $Panel/DialogueText
-@onready var choices_container: VBoxContainer = $Panel/ChoicesContainer
+@onready var npc_name_label: Label = $Panel/Margin/VBox/NPCName
+@onready var dialogue_text: Label = $Panel/Margin/VBox/DialogueText
+@onready var choices_container: VBoxContainer = $Panel/Margin/VBox/ChoicesContainer
 
 var dialogue_manager: Node
 

@@ -6,7 +6,9 @@
 一款以「修仙」为骨、以「不死」为血、以「末日废土」为影的叙事向角色扮演游戏。
 你在灵气与血能之间做取舍，在道德与生存之间做选择，而世界会记住你的每一次选择。
 
-![图标与角色](assets/docs/preview_icon.png)
+![主世界](assets/docs/screenshot_world.png)
+
+![主菜单](assets/docs/screenshot_menu.png)
 
 ## 世界观：三层宇宙
 

@@ -3,8 +3,8 @@ extends CharacterBody2D
 # 玩家控制器（Godot 4）：移动 + 奇遇触发
 
 @export var speed: float = 200.0
-@export var world_bounds_min := Vector2(32, 32)
-@export var world_bounds_max := Vector2(768, 568)
+@export var world_bounds_min := Vector2(24, 24)
+@export var world_bounds_max := Vector2(1000, 680)
 
 var steps_moved: int = 0
 
@@ -24,6 +24,9 @@ func _physics_process(_delta: float) -> void:
 
 	velocity = dir.normalized() * speed
 	move_and_slide()
+	var sprite := get_node_or_null("Sprite")
+	if sprite != null and dir.x != 0:
+		sprite.flip_h = dir.x < 0
 	position.x = clampf(position.x, world_bounds_min.x, world_bounds_max.x)
 	position.y = clampf(position.y, world_bounds_min.y, world_bounds_max.y)
 	steps_moved += 1

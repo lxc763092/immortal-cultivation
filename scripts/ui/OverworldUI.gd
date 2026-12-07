@@ -1,20 +1,56 @@
 extends Node2D
 
-# 主世界控制器（Godot 4）：UI 编排，移动交给 PlayerController
+# 主世界控制器：HUD、NPC 交互、奇遇弹窗
 
 @onready var player: CharacterBody2D = $Player
 @onready var ui_layer: CanvasLayer = $UILayer
+@onready var npcs_root: Node2D = $NPCs
+
+const INTERACT_RANGE := 96.0
 
 var encounter_manager: Node
 var dialogue_manager: Node
+var hud: Control = null
 var popup: ColorRect = null
+var _near_npc_id: String = ""
+var _near_npc_name: String = ""
 
 func _ready() -> void:
 	encounter_manager = get_node("/root/EncounterManager")
 	dialogue_manager = get_node("/root/DialogueManager")
 	get_node("/root/EventBus").encounter_triggered.connect(_on_encounter_triggered)
 	dialogue_manager.dialogue_started.connect(_on_dialogue_started)
-	player.position = Vector2(400, 300)
+	player.position = Vector2(480, 360)
+	hud = preload("res://scenes/ui/HUD.tscn").instantiate()
+	ui_layer.add_child(hud)
+	hud.show_objective("目标：走近 NPC，按 E 交谈；漫步荒野可能触发奇遇", 14.0)
+
+func _process(_delta: float) -> void:
+	_update_nearby_npc()
+
+func _update_nearby_npc() -> void:
+	var best_id := ""
+	var best_name := ""
+	var best_dist := INTERACT_RANGE
+	for npc in npcs_root.get_children():
+		if not (npc is Node2D):
+			continue
+		var dist := player.position.distance_to(npc.position)
+		if dist < best_dist:
+			best_dist = dist
+			best_id = str(npc.get_meta("npc_id", ""))
+			var name_label := npc.get_node_or_null("Name")
+			best_name = name_label.text if name_label != null else best_id
+	if best_id == _near_npc_id and best_name == _near_npc_name:
+		return
+	_near_npc_id = best_id
+	_near_npc_name = best_name
+	if hud == null:
+		return
+	if _near_npc_id == "":
+		hud.set_prompt("")
+	else:
+		hud.set_prompt("[E] 与 %s 交谈" % _near_npc_name)
 
 func _on_encounter_triggered(encounter: Dictionary) -> void:
 	_show_encounter(encounter)
@@ -29,7 +65,7 @@ func _show_encounter(encounter: Dictionary) -> void:
 
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(560, 320)
-	panel.position = Vector2(360, 200)
+	panel.position = Vector2(360, 190)
 	popup.add_child(panel)
 
 	var box := VBoxContainer.new()
@@ -91,11 +127,15 @@ func _close_popup() -> void:
 	popup = null
 
 func _on_dialogue_started(_npc_id: String) -> void:
+	if hud != null:
+		hud.set_prompt("")
 	var dialogue_ui: Control = preload("res://scenes/ui/DialogueUI.tscn").instantiate()
 	ui_layer.add_child(dialogue_ui)
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact"):
-		dialogue_manager.start_dialogue("master_yunxiao")
+	if event.is_action_pressed("interact") and _near_npc_id != "":
+		dialogue_manager.start_dialogue(_near_npc_id)
 	if event.is_action_pressed("ui_cancel"):
 		get_node("/root/SaveManager").save_game()
+		if hud != null:
+			hud.show_objective("已保存", 2.0)
