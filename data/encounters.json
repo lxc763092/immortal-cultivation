@@ -1,0 +1,27 @@
+[
+  {
+    id: ancient_cave,
+    name: 古修士洞府,
+    type: treasure,
+    trigger_chance: 0.05,
+    trigger_conditions: {min_realm: 2, time_of_day: any, blood_power: null},
+    description: 你发现了一座隐藏的古修士洞府...,
+    choices: [
+      {text: 进入探索, result: combat_or_treasure, risk: 0.3, reward: {items: [spirit_stone, ancient_sword], exp: 100}},
+      {text: 谨慎观察, result: safe_treasure, risk: 0.0, reward: {items: [spirit_stone], exp: 50}},
+      {text: 离开, result: nothing, risk: 0.0, reward: {}}
+    ]
+  },
+  {
+    id: blood_moon,
+    name: 血月异变,
+    type: blood,
+    trigger_chance: 0.03,
+    trigger_conditions: {min_realm: 1, time_of_day: night, blood_power: 50},
+    description: 血月当空，你的不死血脉开始躁动...,
+    choices: [
+      {text: 接受血脉, result: blood_power_up, risk: 0.0, reward: {blood_power: 20, morality: -15}},
+      {text: 压制血脉, result: nothing, risk: 0.0, reward: {morality: 5}}
+    ]
+  }
+]

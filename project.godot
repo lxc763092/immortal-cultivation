@@ -1,0 +1,48 @@
+; Engine configuration file.
+config_version=3
+
+[application]
+
+config/name="凡人修仙传：掌天瓶"
+config/description="李仲玄的修仙与不死之旅"
+run/main_scene="res://scenes/menus/MainMenu.tscn"
+
+[autoload]
+
+GameState="res://scripts/autoload/GameState.gd"
+EventBus="res://scripts/autoload/EventBus.gd"
+SaveManager="res://scripts/autoload/SaveManager.gd"
+AudioManager="res://scripts/autoload/AudioManager.gd"
+SceneManager="res://scripts/autoload/SceneManager.gd"
+
+[display]
+
+window/size/width=1280
+window/size/height=720
+
+[input]
+
+move_left={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"device":-1,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"scancode":4,"unicode":0,"echo":false,"argument":0)]
+}
+move_right={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"device":-1,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"scancode":7,"unicode":0,"echo":false,"argument":0)]
+}
+move_up={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"device":-1,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"scancode":26,"unicode":0,"echo":false,"argument":0)]
+}
+move_down={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"device":-1,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"scancode":22,"unicode":0,"echo":false,"argument":0)]
+}
+interact={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"device":-1,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"scancode":31,"unicode":0,"echo":false,"argument":0)]
+}
+
+[rendering]
+
+renderer/render_quality=0

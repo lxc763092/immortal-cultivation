@@ -1,0 +1,24 @@
+{
+  shops: {
+    huangfeng_valley: {
+      name: 黄枫谷商会,
+      items: {
+        spirit_grass: {price: 10, stock: 100},
+        refining_ore: {price: 50, stock: 20},
+        pill_recipe: {price: 500, stock: 1}
+      }
+    },
+    luanxing_sea: {
+      name: 乱星海商会,
+      items: {
+        spirit_grass: {price: 25, stock: 50},
+        sea_pearl: {price: 80, stock: 10},
+        treasure_map: {price: 1000, stock: 1}
+      }
+    }
+  },
+  price_fluctuation: {
+    spirit_grass: {min: 5, max: 30, volatility: 0.2},
+    refining_ore: {min: 30, max: 80, volatility: 0.15}
+  }
+}
