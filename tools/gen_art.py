@@ -136,6 +136,62 @@ def compose_actor(robe, light, dark, direction, frame):
     return px
 
 
+
+def compose_actor32(robe, light, dark, direction, frame):
+    """32x32 角色，调色板与 CC0 角色包对齐（暖肤/棕发/深描边）"""
+    px = blank(32, 32)
+    skin = (206, 160, 120, 255)
+    skin_dark = (170, 126, 92, 255)
+    hair = (74, 52, 40, 255)
+    boot = (42, 36, 34, 255)
+    swing = 1 if frame == 1 else 0
+
+    # 头发/冠
+    rect(px, 10, 4, 21, 8, hair)
+    if direction == "up":
+        rect(px, 10, 9, 21, 13, hair)
+    else:
+        rect(px, 11, 9, 20, 13, skin)          # 脸
+        rect(px, 11, 12, 20, 13, skin_dark)    # 下巴阴影
+        if direction == "down":
+            rect(px, 13, 10, 13, 10, (24, 22, 22, 255))
+            rect(px, 18, 10, 18, 10, (24, 22, 22, 255))
+        else:
+            rect(px, 18, 10, 18, 10, (24, 22, 22, 255))
+
+    # 躯干
+    rect(px, 10, 14, 21, 23, robe)
+    rect(px, 10, 14, 13, 22, light)
+    rect(px, 19, 14, 21, 23, dark)
+    rect(px, 10, 19, 21, 20, dark)             # 腰带
+
+    # 手臂
+    if direction == "side":
+        rect(px, 15, 15, 16, 21, dark)
+    else:
+        rect(px, 7, 15 + swing, 9, 21, dark)
+        rect(px, 22, 15 + (1 - swing), 24, 21, dark)
+
+    # 腿
+    rect(px, 11, 24, 15, 26 + swing, dark)
+    rect(px, 16, 24, 20, 26 + (1 - swing), dark)
+    rect(px, 11, 27 + swing, 15, 28 + swing, boot)
+    rect(px, 16, 27 + (1 - swing), 20, 28 + (1 - swing), boot)
+
+    outline_pass(px)
+    return px
+
+def save_actor32(name, robe, light, dark):
+    for direction in ("down", "up", "side"):
+        for i in (0, 1):
+            px = compose_actor32(robe, light, dark, direction, i)
+            if direction == "side":
+                write_png(os.path.join(ACTOR, f"{name}_side_right_{i}.png"), px, 32, 32)
+                write_png(os.path.join(ACTOR, f"{name}_side_left_{i}.png"), mirror(px, 32, 32), 32, 32)
+            else:
+                write_png(os.path.join(ACTOR, f"{name}_{direction}_{i}.png"), px, 32, 32)
+
+
 def save_actor(name, robe, light, dark):
     for direction in ("down", "up", "side"):
         for i in (0, 1):
@@ -209,9 +265,9 @@ def compose_slime(frame):
 def main():
     os.makedirs(ACTOR, exist_ok=True)
     os.makedirs(TILE, exist_ok=True)
-    save_actor("player", (47, 111, 143, 255), (86, 158, 190, 255), (30, 74, 98, 255))
-    save_actor("npc_zhang", (91, 107, 122, 255), (128, 146, 163, 255), (58, 70, 82, 255))
-    save_actor("npc_dan", (138, 107, 63, 255), (176, 141, 89, 255), (94, 72, 41, 255))
+    save_actor32("player", (74, 143, 138, 255), (104, 176, 170, 255), (46, 98, 94, 255))
+    save_actor32("npc_zhang", (96, 104, 116, 255), (126, 136, 150, 255), (62, 68, 78, 255))
+    save_actor32("npc_dan", (140, 108, 68, 255), (176, 142, 96, 255), (96, 72, 44, 255))
 
     write_png(os.path.join(SPR, "enemy_slime_0.png"), compose_slime(0), 32, 32)
     write_png(os.path.join(SPR, "enemy_slime_1.png"), compose_slime(1), 32, 32)

@@ -6,9 +6,10 @@ extends CharacterBody2D
 @export var world_bounds_min := Vector2(24, 24)
 @export var world_bounds_max := Vector2(1000, 680)
 
-const FRAME_TIME := 0.16
-const DIRS := ["down", "up", "side_right", "side_left"]
-const PREFIX := "res://assets/sprites/actor/player_"
+const FRAME_TIME := 0.11
+const DIRS := ["down", "up", "walk_side", "walk_left"]
+const FRAME_COUNT := 4
+const PREFIX := "res://assets/sprites/actor/oga/"
 
 var steps_moved: int = 0
 var _facing: String = "down"
@@ -22,13 +23,20 @@ func _ready() -> void:
 	if _sprite == null:
 		return
 	var frames := SpriteFrames.new()
+	var mapping := {
+		"down": "walk_down",
+		"up": "walk_up",
+		"walk_side": "walk_side",
+		"walk_left": "walk_left",
+	}
 	for d in DIRS:
 		frames.add_animation(d)
-		frames.set_animation_speed(d, 6.0)
-		frames.add_frame(d, load("%s%s_0.png" % [PREFIX, d]))
-		frames.add_frame(d, load("%s%s_1.png" % [PREFIX, d]))
+		frames.set_animation_speed(d, 9.0)
+		for i in range(FRAME_COUNT):
+			frames.add_frame(d, load("%s%s_%d.png" % [PREFIX, mapping[d], i]))
 	frames.remove_animation("default")
 	_sprite.sprite_frames = frames
+	_sprite.offset = Vector2(0, -8)
 	_sprite.play("down")
 	_sprite.stop()
 
@@ -58,7 +66,7 @@ func _physics_process(delta: float) -> void:
 	position.y = clampf(position.y, world_bounds_min.y, world_bounds_max.y)
 
 	if absf(dir.x) > absf(dir.y):
-		_facing = "side_right" if dir.x > 0 else "side_left"
+		_facing = "walk_side" if dir.x > 0 else "walk_left"
 	elif dir.y > 0:
 		_facing = "down"
 	else:

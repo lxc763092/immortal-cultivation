@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/CombatUI.gd" id="1_combat"]
 [ext_resource type="Texture2D" path="res://assets/sprites/bg_battle.png" id="2_bg"]
-[ext_resource type="Texture2D" path="res://assets/sprites/actor/player_down_0.png" id="3_player"]
+[ext_resource type="Texture2D" path="res://assets/sprites/actor/oga/attack_1.png" id="3_player"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemy_slime_0.png" id="4_enemy"]
 
 [sub_resource type="StyleBoxFlat" id="SB_mp"]
@@ -33,9 +33,9 @@ stretch_mode = 6
 [node name="PlayerSprite" type="TextureRect" parent="."]
 layout_mode = 0
 offset_left = 300.0
-offset_top = 380.0
-offset_right = 324.0
-offset_bottom = 404.0
+offset_top = 340.0
+offset_right = 332.0
+offset_bottom = 372.0
 scale = Vector2(4, 4)
 stretch_mode = 5
 texture = ExtResource("3_player")
