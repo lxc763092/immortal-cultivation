@@ -1,11 +1,14 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/overworld/PlayerController.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/ui/OverworldUI.gd" id="2_world"]
-[ext_resource type="Texture2D" path="res://assets/sprites/player.png" id="3_player"]
 [ext_resource type="Texture2D" path="res://assets/sprites/bg_field.png" id="4_bg"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npc_zhang.png" id="5_zhang"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npc_dan.png" id="6_dan"]
+[ext_resource type="Texture2D" path="res://assets/sprites/actor/npc_zhang_down_0.png" id="5_zhang"]
+[ext_resource type="Texture2D" path="res://assets/sprites/actor/npc_dan_down_0.png" id="6_dan"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/actor/prop_tree.png" id="7_tree"]
+[ext_resource type="Texture2D" path="res://assets/sprites/actor/prop_rock.png" id="8_rock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/actor/prop_bush.png" id="9_bush"]
 
 [node name="Overworld" type="Node2D"]
 script = ExtResource("2_world")
@@ -18,8 +21,7 @@ texture = ExtResource("4_bg")
 position = Vector2(480, 360)
 script = ExtResource("1_player")
 
-[node name="Sprite" type="Sprite2D" parent="Player"]
-texture = ExtResource("3_player")
+[node name="Sprite" type="AnimatedSprite2D" parent="Player"]
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(2, 2)
@@ -63,3 +65,33 @@ theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 13
 
 [node name="UILayer" type="CanvasLayer" parent="."]
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Tree1" type="Sprite2D" parent="Props"]
+position = Vector2(160, 180)
+texture = ExtResource("7_tree")
+
+[node name="Tree2" type="Sprite2D" parent="Props"]
+position = Vector2(880, 520)
+texture = ExtResource("7_tree")
+
+[node name="Tree3" type="Sprite2D" parent="Props"]
+position = Vector2(300, 600)
+texture = ExtResource("7_tree")
+
+[node name="Rock1" type="Sprite2D" parent="Props"]
+position = Vector2(600, 220)
+texture = ExtResource("8_rock")
+
+[node name="Rock2" type="Sprite2D" parent="Props"]
+position = Vector2(200, 460)
+texture = ExtResource("8_rock")
+
+[node name="Bush1" type="Sprite2D" parent="Props"]
+position = Vector2(520, 470)
+texture = ExtResource("9_bush")
+
+[node name="Bush2" type="Sprite2D" parent="Props"]
+position = Vector2(760, 200)
+texture = ExtResource("9_bush")
