@@ -1,89 +1,114 @@
-[gd_scene load_steps=2 format=2]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource path="res://scripts/ui/CombatUI.gd" type="Script" id=1]
+[ext_resource type="Script" path="res://scripts/ui/CombatUI.gd" id="1_combat"]
 
 [node name="CombatUI" type="Control"]
+layout_mode = 3
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 1 )
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_combat")
 
 [node name="EnemyPanel" type="Panel" parent="."]
+layout_mode = 1
 anchor_left = 0.5
 anchor_right = 1.0
-margin_left = 20.0
-margin_top = 20.0
-margin_right = -20.0
-margin_bottom = 120.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 120.0
+grow_horizontal = 2
 
 [node name="EnemyName" type="Label" parent="EnemyPanel"]
-margin_left = 10.0
-margin_top = 10.0
-margin_right = 200.0
-margin_bottom = 30.0
+layout_mode = 1
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 200.0
+offset_bottom = 30.0
 text = "Enemy"
 
 [node name="EnemyHP" type="ProgressBar" parent="EnemyPanel"]
+layout_mode = 1
 anchor_right = 1.0
-margin_left = 10.0
-margin_top = 40.0
-margin_right = -10.0
-margin_bottom = 60.0
+offset_left = 10.0
+offset_top = 40.0
+offset_right = -10.0
+offset_bottom = 60.0
+grow_horizontal = 2
 max_value = 100.0
 value = 100.0
 
 [node name="PlayerPanel" type="Panel" parent="."]
+layout_mode = 1
 anchor_top = 0.7
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = 20.0
-margin_top = 20.0
-margin_right = -20.0
-margin_bottom = -20.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="PlayerHP" type="ProgressBar" parent="PlayerPanel"]
+layout_mode = 1
 anchor_right = 1.0
-margin_left = 10.0
-margin_top = 10.0
-margin_right = -10.0
-margin_bottom = 30.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 30.0
+grow_horizontal = 2
 max_value = 100.0
 value = 100.0
 
 [node name="PlayerMP" type="ProgressBar" parent="PlayerPanel"]
+layout_mode = 1
 anchor_right = 1.0
-margin_left = 10.0
-margin_top = 40.0
-margin_right = -10.0
-margin_bottom = 60.0
+offset_left = 10.0
+offset_top = 40.0
+offset_right = -10.0
+offset_bottom = 60.0
+grow_horizontal = 2
 max_value = 50.0
 value = 50.0
 
 [node name="ActionButtons" type="HBoxContainer" parent="PlayerPanel"]
+layout_mode = 1
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-margin_left = 10.0
-margin_top = -50.0
-margin_right = -10.0
-margin_bottom = -10.0
+offset_left = 10.0
+offset_top = -50.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="PhysicalBtn" type="Button" parent="PlayerPanel/ActionButtons"]
+layout_mode = 2
 text = "Physical"
 
 [node name="SpiritBtn" type="Button" parent="PlayerPanel/ActionButtons"]
+layout_mode = 2
 text = "Spirit"
 
 [node name="BloodBtn" type="Button" parent="PlayerPanel/ActionButtons"]
+layout_mode = 2
 text = "Blood"
 
 [node name="FleeBtn" type="Button" parent="PlayerPanel/ActionButtons"]
+layout_mode = 2
 text = "Flee"
 
 [node name="BattleLog" type="RichTextLabel" parent="."]
+layout_mode = 1
 anchor_right = 1.0
 anchor_bottom = 0.7
-margin_left = 20.0
-margin_top = 130.0
-margin_right = -20.0
-margin_bottom = -20.0
+offset_left = 20.0
+offset_top = 130.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
 bbcode_enabled = true

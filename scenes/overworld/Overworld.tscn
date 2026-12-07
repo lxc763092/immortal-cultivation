@@ -1,31 +1,30 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene load_steps=4 format=3]
 
-[ext_resource path="res://scripts/overworld/PlayerController.gd" type="Script" id=1]
-[ext_resource path="res://scripts/ui/OverworldUI.gd" type="Script" id=2]
-[ext_resource path="res://assets/sprites/player.png" type="Texture" id=3]
+[ext_resource type="Script" path="res://scripts/overworld/PlayerController.gd" id="1_player"]
+[ext_resource type="Script" path="res://scripts/ui/OverworldUI.gd" id="2_world"]
+[ext_resource type="Texture2D" path="res://assets/sprites/player.png" id="3_tex"]
 
 [node name="Overworld" type="Node2D"]
-script = ExtResource( 2 )
+script = ExtResource("2_world")
 
-[node name="Player" type="KinematicBody2D" parent="."]
+[node name="Player" type="CharacterBody2D" parent="."]
 position = Vector2(400, 300)
-script = ExtResource( 1 )
+script = ExtResource("1_player")
 
-[node name="Sprite" type="Sprite" parent="Player"]
-texture = ExtResource( 3 )
+[node name="Sprite" type="Sprite2D" parent="Player"]
+texture = ExtResource("3_tex")
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
-current = true
-zoom = Vector2(1, 1)
+position_smoothing_enabled = true
 
 [node name="UILayer" type="CanvasLayer" parent="."]
 
 [node name="NPCs" type="Node2D" parent="."]
 
-[node name="NPC1" type="Sprite" parent="NPCs"]
+[node name="NPC1" type="Sprite2D" parent="NPCs"]
 position = Vector2(200, 200)
-texture = ExtResource( 3 )
+texture = ExtResource("3_tex")
 
-[node name="NPC2" type="Sprite" parent="NPCs"]
+[node name="NPC2" type="Sprite2D" parent="NPCs"]
 position = Vector2(600, 400)
-texture = ExtResource( 3 )
+texture = ExtResource("3_tex")

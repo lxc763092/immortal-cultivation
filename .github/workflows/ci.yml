@@ -1,4 +1,4 @@
-name: Godot 3 CI
+name: Godot 4 CI
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 env:
-  GODOT_VERSION: 3.5.3
+  GODOT_VERSION: 4.7.2
 
 jobs:
   verify:
@@ -15,47 +15,51 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Static lint (Godot 3 syntax + JSON + autoload)
-        run: python3 tools/godot3_lint.py .
+      - name: Static lint (Godot 4 语法 + JSON + autoload)
+        run: python3 tools/godot4_lint.py .
 
       - name: Cache Godot
         uses: actions/cache@v4
         with:
           path: ~/godot
-          key: godot-${{ env.GODOT_VERSION }}-linux-headless
+          key: godot-${{ env.GODOT_VERSION }}-linux-x86_64
 
-      - name: Install Godot ${{ env.GODOT_VERSION }} (headless)
+      - name: Install Godot ${{ env.GODOT_VERSION }}
         run: |
           set -e
           mkdir -p ~/godot
           if [ ! -x ~/godot/godot ]; then
-            URL="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux_headless.64.zip"
+            URL="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
             for i in 1 2 3; do
-              wget -q "$URL" -O /tmp/godot.zip && break || sleep 5
+              curl -L --retry 2 --connect-timeout 20 -o /tmp/godot.zip "$URL" && break || sleep 5
             done
             unzip -q -o /tmp/godot.zip -d ~/godot
-            mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux_headless.64 ~/godot/godot
+            mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
             chmod +x ~/godot/godot
           fi
-          ~/godot/godot --version || true
+          ~/godot/godot --headless --version || true
 
-      - name: Import project (generate .import)
-        run: ~/godot/godot --path . --editor --quit 2>&1 | tee import.log
+      - name: Import project
+        run: ~/godot/godot --headless --path . --import 2>&1 | tee import.log
 
       - name: Assert no script errors on import
         run: |
-          if grep -E "SCRIPT ERROR|Parse Error|Failed to load resource" import.log; then
-            echo "::error::导入阶段存在脚本/资源错误"; exit 1
+          if grep -nE "SCRIPT ERROR|Parse Error|Failed to load script|Failed to load resource" import.log; then
+            echo "::error::导入阶段存在脚本/资源错误"
+            exit 1
           fi
 
-      - name: Smoke test (singletons, data, scenes, combat, save)
+      - name: Smoke test (单例/数据/场景/战斗/存档)
         run: |
-          ~/godot/godot --path . tests/SmokeTest.tscn --no-window 2>&1 | tee smoke.log
+          timeout 180 ~/godot/godot --headless --path . tests/SmokeTest.tscn 2>&1 | tee smoke.log
+          if grep -nE "SCRIPT ERROR|Parse Error" smoke.log; then
+            echo "::error::冒烟测试期间出现脚本错误"
+            exit 1
+          fi
           grep -q "SMOKE_PASS" smoke.log || { echo "::error::冒烟测试未通过"; exit 1; }
 
       - name: Upload logs
