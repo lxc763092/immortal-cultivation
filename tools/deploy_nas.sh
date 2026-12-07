@@ -25,6 +25,7 @@ echo "==> 1/4 静态检查"
 python3 tools/godot4_lint.py .
 
 echo "==> 2/4 本地导入 + 冒烟测试（Godot 4）"
+"$GODOT4" --headless --path . --import > /dev/null 2>&1 || true
 "$GODOT4" --headless --path . --import > /tmp/deploy_import.log 2>&1 || true
 if grep -nE "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/deploy_import.log; then
   echo "!! 导入阶段有脚本错误"; exit 1
