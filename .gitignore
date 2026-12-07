@@ -1,2 +1,16 @@
+# Godot 4 导入缓存
+.godot/
+
+# 构建产物
+build/
+*.apk
+*.aab
+*.exe
+*.pck
+*.zip
+
+# 日志与系统文件
 logs/
 *.log
+.DS_Store
+Thumbs.db

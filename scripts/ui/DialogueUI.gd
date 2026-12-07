@@ -1,47 +1,46 @@
 extends Control
 
-# 对话 UI 控制器
+# 对话 UI 控制器（Godot 4）
 
-onready var npc_name_label = $Panel/NPCName
-onready var dialogue_text = $Panel/DialogueText
-onready var choices_container = $Panel/ChoicesContainer
+@onready var npc_name_label: Label = $Panel/NPCName
+@onready var dialogue_text: Label = $Panel/DialogueText
+@onready var choices_container: VBoxContainer = $Panel/ChoicesContainer
 
-var dialogue_manager = null
+var dialogue_manager: Node
 
-func _ready():
-    dialogue_manager = get_node("/root/DialogueManager")
-    dialogue_manager.connect("dialogue_started", self, "_on_dialogue_started")
-    dialogue_manager.connect("dialogue_ended", self, "_on_dialogue_ended")
-    dialogue_manager.connect("choice_made", self, "_on_choice_made")
-    hide()
+func _ready() -> void:
+	dialogue_manager = get_node("/root/DialogueManager")
+	dialogue_manager.dialogue_started.connect(_on_dialogue_started)
+	dialogue_manager.dialogue_ended.connect(_on_dialogue_ended)
+	dialogue_manager.choice_made.connect(_on_choice_made)
+	hide()
 
-func _on_dialogue_started(npc_id):
-    var npc_list = dialogue_manager.get_npc_list()
-    for npc in npc_list:
-        if npc["id"] == npc_id:
-            npc_name_label.text = npc["name"] + " - " + npc["title"]
-            break
-    _update_dialogue()
-    show()
+func _on_dialogue_started(npc_id: String) -> void:
+	for npc in dialogue_manager.get_npc_list():
+		if ncpid_matches(npc, npc_id):
+			npc_name_label.text = str(npc["name"]) + " - " + str(npc["title"])
+			break
+	_update_dialogue()
+	show()
 
-func _on_dialogue_ended():
-    hide()
+func ncpid_matches(npc: Dictionary, npc_id: String) -> bool:
+	return str(npc.get("id", "")) == npc_id
 
-func _on_choice_made(choice_id):
-    _update_dialogue()
+func _on_dialogue_ended() -> void:
+	hide()
 
-func _update_dialogue():
-    dialogue_text.text = dialogue_manager.get_current_text()
-    # 清空旧选项
-    for child in choices_container.get_children():
-        child.queue_free()
-    # 添加新选项
-    var choices = dialogue_manager.get_current_choices()
-    for choice in choices:
-        var btn = Button.new()
-        btn.text = choice["text"]
-        btn.connect("pressed", self, "_on_choice_pressed", [choice["id"]])
-        choices_container.add_child(btn)
+func _on_choice_made(_choice_id: String) -> void:
+	_update_dialogue()
 
-func _on_choice_pressed(choice_id):
-    dialogue_manager.make_choice(choice_id)
+func _update_dialogue() -> void:
+	dialogue_text.text = dialogue_manager.get_current_text()
+	for child in choices_container.get_children():
+		child.queue_free()
+	for choice in dialogue_manager.get_current_choices():
+		var btn := Button.new()
+		btn.text = str(choice["text"])
+		btn.pressed.connect(_on_choice_pressed.bind(str(choice["id"])))
+		choices_container.add_child(btn)
+
+func _on_choice_pressed(choice_id: String) -> void:
+	dialogue_manager.make_choice(choice_id)

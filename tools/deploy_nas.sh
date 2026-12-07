@@ -1,16 +1,18 @@
 #!/usr/bin/env bash
-# 一键部署到 NAS 并做真实验证
+# 本地验证 + 一键部署到 NAS
 #
 # 用法：
-#   NAS_HOST=192.168.3.244 NAS_USER=lmc763092 NAS_PASS=*** ./tools/deploy_nas.sh [git-ref]
-#
-# 行为：
-#   1) 用 git archive 打指定 ref（默认 HEAD），保证部署内容与仓库一致
-#   2) 上传到 NAS 临时目录并整体重建部署目录
-#   3) 在 NAS 上导入资源 + 跑冒烟测试，失败则非 0 退出
+#   NAS_PASS=*** ./tools/deploy_nas.sh [git-ref]
+# 环境变量：
+#   GODOT4      Godot 4 可执行文件（默认 /root/tools/godot/godot4）
+#   NAS_HOST    NAS 地址（默认 192.168.3.244）
+#   NAS_USER    NAS 用户（默认 lmc763092）
+#   NAS_PASS    NAS 密码（必填）
+#   DEPLOY_DIR  NAS 部署目录（默认 /vol1/immortal_cultivation_deploy）
 set -euo pipefail
 
 REF="${1:-HEAD}"
+GODOT4="${GODOT4:-/root/tools/godot/godot4}"
 NAS_HOST="${NAS_HOST:-192.168.3.244}"
 NAS_USER="${NAS_USER:-lmc763092}"
 NAS_PASS="${NAS_PASS:?请设置 NAS_PASS}"
@@ -19,31 +21,32 @@ DEPLOY_DIR="${DEPLOY_DIR:-/vol1/immortal_cultivation_deploy}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-echo "==> 归档 $REF"
+echo "==> 1/4 静态检查"
+python3 tools/godot4_lint.py .
+
+echo "==> 2/4 本地导入 + 冒烟测试（Godot 4）"
+"$GODOT4" --headless --path . --import > /tmp/deploy_import.log 2>&1 || true
+if grep -nE "SCRIPT ERROR|Parse Error|Failed to load script" /tmp/deploy_import.log; then
+  echo "!! 导入阶段有脚本错误"; exit 1
+fi
+timeout 180 "$GODOT4" --headless --path . tests/SmokeTest.tscn > /tmp/deploy_smoke.log 2>&1 || true
+if grep -nE "SCRIPT ERROR|Parse Error" /tmp/deploy_smoke.log; then
+  echo "!! 冒烟测试出现脚本错误"; tail -40 /tmp/deploy_smoke.log; exit 1
+fi
+grep -q SMOKE_PASS /tmp/deploy_smoke.log || { echo "!! 冒烟测试失败"; tail -40 /tmp/deploy_smoke.log; exit 1; }
+
+echo "==> 3/4 归档 $REF 并上传"
 TMP_TAR="$(mktemp /tmp/ic_deploy_XXXX.tar.gz)"
 git archive --format=tar.gz -o "$TMP_TAR" "$REF"
-
-SSH=(sshpass -p "$NAS_PASS" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=10)
-SCP=(sshpass -p "$NAS_PASS" scp -o StrictHostKeyChecking=no)
-
-echo "==> 上传"
-"${SCP[@]}" "$TMP_TAR" "$NAS_USER@$NAS_HOST:/tmp/ic_deploy.tar.gz"
+sshpass -p "$NAS_PASS" scp -o StrictHostKeyChecking=no "$TMP_TAR" "$NAS_USER@$NAS_HOST:/tmp/ic_deploy.tar.gz"
 rm -f "$TMP_TAR"
 
-echo "==> 重建 $DEPLOY_DIR 并验证"
-"${SSH[@]}" "$NAS_USER@$NAS_HOST" bash -s <<EOF
+echo "==> 4/4 NAS 整体重建 $DEPLOY_DIR"
+sshpass -p "$NAS_PASS" ssh -o StrictHostKeyChecking=no -o ConnectTimeout=10 "$NAS_USER@$NAS_HOST" bash -s <<REMOTE
 set -e
 rm -rf "$DEPLOY_DIR"
 mkdir -p "$DEPLOY_DIR"
 tar xzf /tmp/ic_deploy.tar.gz -C "$DEPLOY_DIR"
-cd "$DEPLOY_DIR"
-xvfb-run -a godot3 --path . --editor --quit >/tmp/import.log 2>&1 || true
-if grep -E "SCRIPT ERROR|Parse Error|Failed to load resource" /tmp/import.log; then
-  echo "!! 导入阶段有错误"; tail -30 /tmp/import.log; exit 1
-fi
-xvfb-run -a godot3 --path . tests/SmokeTest.tscn --no-window >/tmp/smoke.log 2>&1 || true
-if ! grep -q SMOKE_PASS /tmp/smoke.log; then
-  echo "!! 冒烟测试失败"; tail -40 /tmp/smoke.log; exit 1
-fi
-echo "==> 部署成功：$DEPLOY_DIR"
-EOF
+echo "部署完成：$DEPLOY_DIR"
+ls "$DEPLOY_DIR"
+REMOTE
