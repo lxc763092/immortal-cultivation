@@ -55,7 +55,7 @@ godot --headless --path . --export-debug "Android" build/xiuxian-debug.apk
 
 ## 安装包
 
-- **最新 Release**：<https://github.com/lxc763092/immortal-cultivation/releases/tag/v0.1.0>
+- **最新 Release**：<https://github.com/lxc763092/immortal-cultivation/releases/tag/v0.2.0>
 - CI 每次 push 也会产出 `xiuxian-debug-apk` artifact
 - 安装：下载 APK → 允许「安装未知来源应用」→ 安装
 
@@ -78,8 +78,8 @@ design/    开发方案与部署方案_v2.md
 | M0 能跑 | 零脚本错误，主菜单可加载 | ✅ |
 | M1 能进 | 新游戏 → 主世界 → 移动 | ✅ |
 | M2 能玩 | 奇遇 → 战斗 → 背包 → 存档 闭环 | ✅ 自动化覆盖 |
-| M3 能看 | 正式美术 + UI 主题 + 音频 | ⬜ 当前为占位色块 |
-| M4 能装 | Android APK 可安装试玩 | ✅ v0.1.0 |
+| M3 能看 | 正式美术 + UI 主题 + 音频 | 🟡 主题/图标/音效已完成，正式像素美术待补 |
+| M4 能装 | Android APK 可安装试玩 | ✅ v0.2.0 |
 
 ## 技术约束（重要）
 
