@@ -8,6 +8,7 @@ config/description="李仲玄的修仙与不死之旅"
 run/main_scene="res://scenes/menus/MainMenu.tscn"
 
 [autoload]
+InventoryManager="*res://scripts/core/inventory/InventoryManager.gd"
 DialogueManager="*res://scripts/core/dialogue/DialogueManager.gd"
 AlchemyManager="*res://scripts/core/alchemy/AlchemyManager.gd"
 CombatManager="*res://scripts/core/combat/CombatManager.gd"
