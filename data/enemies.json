@@ -1,0 +1,9 @@
+{
+  "enemies": [
+    {"id": "山野妖兽", "name": "山野妖兽", "hp": 80, "attack": 12, "defense": 5, "skills": ["physical"], "drop_exp": 20, "drop_stones": 10, "sprite": "enemy_slime_0"},
+    {"id": "疾风狼", "name": "疾风狼", "hp": 60, "attack": 18, "defense": 3, "skills": ["physical"], "drop_exp": 25, "drop_stones": 12, "sprite": "enemy_slime_0"},
+    {"id": "铁甲龟", "name": "铁甲龟", "hp": 120, "attack": 8, "defense": 12, "skills": ["physical"], "drop_exp": 30, "drop_stones": 15, "sprite": "enemy_slime_0"},
+    {"id": "黑风妖王", "name": "黑风妖王", "hp": 300, "attack": 25, "defense": 10, "skills": ["physical", "spirit"], "drop_exp": 100, "drop_stones": 50, "sprite": "enemy_slime_0"},
+    {"id": "黄风大圣", "name": "黄风大圣", "hp": 400, "attack": 30, "defense": 15, "skills": ["physical", "spirit", "blood"], "drop_exp": 150, "drop_stones": 80, "sprite": "enemy_slime_0"}
+  ]
+}

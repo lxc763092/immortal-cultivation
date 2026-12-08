@@ -72,7 +72,7 @@ func _test_combat() -> void:
 	var cm: Node = get_node("/root/CombatManager")
 	var gs: Node = get_node("/root/GameState")
 	gs.from_dict({})
-	check(cm.start_battle("test_enemy", 1), "开战")
+	check(cm.start_battle("山野妖兽", 1), "开战")
 	var before: int = gs.player_hp
 	cm.player_attack("physical")
 	check(gs.player_hp <= before, "攻击后有血量变化")

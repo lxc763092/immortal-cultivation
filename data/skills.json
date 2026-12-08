@@ -1,0 +1,8 @@
+{
+  "skills": [
+    {"id": "physical", "name": "挥击", "type": "physical", "damage": 15, "mp_cost": 0, "hp_cost": 0, "cooldown": 0, "hitstop_ms": 60, "knockback": 0, "sfx": "attack"},
+    {"id": "spirit", "name": "灵力", "type": "spirit", "damage": 30, "mp_cost": 10, "hp_cost": 0, "cooldown": 0, "hitstop_ms": 80, "knockback": 4, "sfx": "spirit"},
+    {"id": "blood", "name": "血能", "type": "blood", "damage": 37, "mp_cost": 0, "hp_cost": 5, "cooldown": 0, "hitstop_ms": 100, "knockback": 8, "sfx": "blood", "blood_power_gain": 2.0},
+    {"id": "flee", "name": "逃跑", "type": "utility", "damage": 0, "mp_cost": 0, "hp_cost": 0, "cooldown": 0, "hitstop_ms": 0, "knockback": 0, "sfx": "click"}
+  ]
+}
