@@ -74,6 +74,13 @@ func _physics_process(delta: float) -> void:
 	else:
 		_facing = "up"
 
+	# Play walk animation when moving
+	if _moving:
+		_sprite.play(_facing)
+	else:
+		idle_name = _facing.replace("walk_", "")
+		_sprite.play(idle_name)
+
 	_transition_to_walk()
 
 	steps_moved += 1

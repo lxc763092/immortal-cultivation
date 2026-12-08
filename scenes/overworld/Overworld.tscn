@@ -3,12 +3,12 @@
 [ext_resource type="Script" path="res://scripts/overworld/PlayerController.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/ui/OverworldUI.gd" id="2_world"]
 [ext_resource type="Texture2D" path="res://assets/sprites/bg_field.png" id="4_bg"]
-[ext_resource type="Texture2D" path="res://assets/sprites/actor/npc_zhang_down_0.png" id="5_zhang"]
-[ext_resource type="Texture2D" path="res://assets/sprites/actor/npc_dan_down_0.png" id="6_dan"]
+[ext_resource type="Texture2D" path="res://assets/sprites/actor/npc_master_yunxiao/idle_down.png" id="5_zhang"]
+[ext_resource type="Texture2D" path="res://assets/sprites/actor/npc_elder_dan/idle_down.png" id="6_dan"]
 
-[ext_resource type="Texture2D" path="res://assets/sprites/actor/prop_tree.png" id="7_tree"]
-[ext_resource type="Texture2D" path="res://assets/sprites/actor/prop_rock.png" id="8_rock"]
-[ext_resource type="Texture2D" path="res://assets/sprites/actor/prop_bush.png" id="9_bush"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/tree.png" id="7_tree"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/rock.png" id="8_rock"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/bush.png" id="9_bush"]
 
 [node name="Overworld" type="Node2D"]
 script = ExtResource("2_world")

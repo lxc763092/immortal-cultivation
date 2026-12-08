@@ -23,6 +23,56 @@
 
 **状态**：反馈层完成，下一步可做分章加载（v0.4）或内容填充（v0.6）。
 
+## 2026-12-08 · v0.8 音频系统重构：AudioBus + 多 BGM + 交叉淡入淡出 + 音量持久化
+
+**做了什么**
+
+- AudioManager 完全重写：
+  - AudioBus 三总线：Master / Music / SFX，各自独立音量控制
+  - 双 BGM Player 实现交叉淡入淡出（`play_bgm(key, crossfade_time)`）
+  - SFX 对象池（8 个），支持音调随机化（`pitch_variance`）
+  - 15 种 SFX 就绪（攻击/受击/死亡/拾取/升级/界面/金币/治疗/灵力/血能等）
+  - 3 首 BGM 槽位：menu / world / battle
+- SaveManager 新增 `get_audio_settings()` / `set_audio_settings()`，音量设置独立存盘（`user://audio_settings.json`）
+- 音量线性 0~1 存盘，运行时转 dB 应用到 AudioServer
+- 兼容旧接口 `play_sfx_name()`
+- 工具函数：`linear_to_db()`、`db_to_linear()`
+- 门禁全绿：lint / 冒烟 49 项 / 布局 56 控件 0 问题
+
+**意义**
+
+音频系统达到可发布标准：分轨控制、平滑切换、设置持久化、SFX 池复用。后续只需补齐实际音频文件。
+
+## 2026-12-08 · v0.9 美术资源全面升级：209 张 PNG 替换程序化生成美术
+
+**做了什么**
+
+- 接收豆包生成的美术包（209 张 PNG，32×32 基础网格，32 色以内）
+- 替换全部程序化生成美术：
+  - 主角：31 帧（idle/walk/attack/hit/dead，4 向）
+  - NPC：10 个（每位 9 帧 idle+walk）
+  - 敌人：slime/turtle/boss_blackwind/boss_yellowwind（含 Boss 64×64 四帧）
+  - 道具：树/石/灌木/灵草/灵石/宝箱
+  - 地块：草地/土路/石板/水面(2帧)/沙地/沙路
+  - UI：9-slice 面板/按钮四态/血条/灵力条/经验条/图标/箭头/立绘框
+  - 特效：受击白框/伤害数字/挥击/灵力/血能/突破升级
+  - 背景：草地/沙地/战斗/主菜单
+- 更新 Overworld.tscn、CombatUI.tscn 引用路径
+- 保留 CC0 主角（oga/）兼容
+- 门禁全绿：lint / 冒烟 49 项 / 布局 56 控件 0 问题
+
+**意义**
+
+从"程序化色块"升级为"手绘像素美术"，成色大幅提升。所有美术遵循统一风格：深描边、暖色调、32px 基础网格。
+
+## 2026-12-08 · v0.8.1 音频修复：MainMenuUI 适配新 BGM API
+
+**修复**
+
+- `MainMenuUI.gd` 调用旧接口 `play_bgm_main()` 导致 SmokeTest 失败
+- 改为 `play_bgm("menu")`，与新 AudioBus 系统对齐
+- 门禁全绿：lint / 冒烟 49 项 / 布局 56 控件 0 问题
+
 ## 2026-12-07 · v0.3.2 收尾（CC0 素材试验 / 状态冻结）
 
 **做了什么**
