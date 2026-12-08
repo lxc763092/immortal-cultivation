@@ -39,9 +39,9 @@ func _setup_animations() -> void:
 				var anim = Animation.new()
 				anim.length = 0.1
 				anim.loop_mode = Animation.LOOP_LINEAR
-				track = anim.add_track(Animation.TYPE_VALUE)
-				anim.track_set_path(track, "Sprite:frame")
-				anim.track_insert_key(track, 0.0, 0)
+				var t = anim.add_track(Animation.TYPE_VALUE)
+				anim.track_set_path(t, "Sprite:frame")
+				anim.track_insert_key(t, 0.0, 0)
 				_anim_player.add_animation(idle_name, anim)
 
 func _physics_process(delta: float) -> void:
