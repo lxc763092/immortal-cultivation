@@ -1,63 +1,185 @@
 extends Node
 
-# 音频管理：命名播放 + BGM 循环
+# Audio Manager (Godot 4): AudioBus + multiple BGM + volume persistence + crossfade
 
-const BGM_MAIN := "res://assets/audio/bgm_main.wav"
-const SFX_MAP := {
-	"click": "res://assets/audio/sfx_click.wav",
-	"attack": "res://assets/audio/sfx_attack.wav",
-	"victory": "res://assets/audio/sfx_victory.wav",
+signal volume_changed(bus, volume_db)
+
+# BGM paths
+const BGM_PATHS = {
+	"menu": "res://assets/audio/bgm_menu.wav",
+	"world": "res://assets/audio/bgm_world.wav",
+	"battle": "res://assets/audio/bgm_battle.wav",
 }
 
-var bgm_player: AudioStreamPlayer
-var sfx_player: AudioStreamPlayer
-var _cache: Dictionary = {}
+# SFX paths
+const SFX_PATHS = {
+	"click": "res://assets/audio/sfx_click.wav",
+	"attack": "res://assets/audio/sfx_attack.wav",
+	"hit": "res://assets/audio/sfx_hit.wav",
+	"death": "res://assets/audio/sfx_death.wav",
+	"pickup": "res://assets/audio/sfx_pickup.wav",
+	"levelup": "res://assets/audio/sfx_levelup.wav",
+	"ui_open": "res://assets/audio/sfx_ui_open.wav",
+	"ui_close": "res://assets/audio/sfx_ui_close.wav",
+	"page_turn": "res://assets/audio/sfx_page_turn.wav",
+	"coin": "res://assets/audio/sfx_coin.wav",
+	"fail": "res://assets/audio/sfx_fail.wav",
+	"victory": "res://assets/audio/sfx_victory.wav",
+	"heal": "res://assets/audio/sfx_heal.wav",
+	"spirit": "res://assets/audio/sfx_spirit.wav",
+	"blood": "res://assets/audio/sfx_blood.wav",
+}
+
+var _bgm_players = []
+var _current_bgm_key = ""
+var _sfx_pool = []
+const SFX_POOL_SIZE = 8
+
+# Volume settings (linear 0~1, saved)
+var music_volume = 0.7
+var sfx_volume = 0.8
+var master_volume = 1.0
 
 func _ready() -> void:
+	_load_settings()
 	_ensure_players()
+	_apply_volumes()
 
 func _ensure_players() -> void:
-	if bgm_player != null and sfx_player != null:
-		return
-	bgm_player = AudioStreamPlayer.new()
-	bgm_player.bus = "Master"
-	bgm_player.volume_db = -12.0
-	add_child(bgm_player)
-	sfx_player = AudioStreamPlayer.new()
-	sfx_player.volume_db = -6.0
-	add_child(sfx_player)
+	# BGM players: 2 for crossfade
+	for i in range(2):
+		var p = AudioStreamPlayer.new()
+		p.bus = "Music"
+		p.autoplay = false
+		add_child(p)
+		_bgm_players.append(p)
+	# SFX pool
+	for i in range(SFX_POOL_SIZE):
+		var p = AudioStreamPlayer.new()
+		p.bus = "SFX"
+		p.autoplay = false
+		add_child(p)
+		_sfx_pool.append(p)
 
-func play_bgm_main() -> void:
-	_ensure_players()
-	var stream := _load_stream(BGM_MAIN)
+func _apply_volumes() -> void:
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Master"), linear_to_db(master_volume))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Music"), linear_to_db(music_volume))
+	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("SFX"), linear_to_db(sfx_volume))
+	volume_changed.emit( "Master", master_volume)
+	volume_changed.emit( "Music", music_volume)
+	volume_changed.emit( "SFX", sfx_volume)
+
+func _load_settings() -> void:
+	var sm = get_node_or_null("/root/SaveManager")
+	if sm and sm.has_method("get_audio_settings"):
+		var s = sm.get_audio_settings()
+		music_volume = s.get("music", 0.7)
+		sfx_volume = s.get("sfx", 0.8)
+		master_volume = s.get("master", 1.0)
+
+func _save_settings() -> void:
+	var sm = get_node_or_null("/root/SaveManager")
+	if sm and sm.has_method("set_audio_settings"):
+		sm.set_audio_settings({"master": master_volume, "music": music_volume, "sfx": sfx_volume})
+
+# ===== BGM =====
+
+func play_bgm(key, crossfade_time = 1.5) -> void:
+	if not BGM_PATHS.has(key):
+		push_error("Unknown BGM key: " + key)
+		return
+	if _current_bgm_key == key and _bgm_players[0].playing:
+		return
+	
+	var new_idx = 0 if _bgm_players[1].playing else 1
+	var old_idx = 1 - new_idx
+	var new_player = _bgm_players[new_idx]
+	var old_player = _bgm_players[old_idx]
+	
+	var stream = _load_stream(BGM_PATHS[key])
 	if stream == null:
 		return
 	if stream is AudioStreamWAV:
 		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		if stream.data.size() > 0:
 			stream.loop_end = stream.data.size() / 2
-	bgm_player.stream = stream
-	bgm_player.play()
+	
+	new_player.stream = stream
+	new_player.volume_db = 0.0
+	new_player.play()
+	
+	if old_player.playing:
+		var tw = create_tween()
+		tw.tween_property(old_player, "volume_db", -80.0, crossfade_time)
+		tw.tween_callback(old_player.stop.bind())
+		tw.tween_property(new_player, "volume_db", 0.0, crossfade_time).set_delay(0.1)
+	else:
+		new_player.volume_db = 0.0
+	
+	_current_bgm_key = key
 
-func stop_bgm() -> void:
-	bgm_player.stop()
+func stop_bgm(fade_time = 1.0) -> void:
+	for p in _bgm_players:
+		if p.playing:
+			var tw = create_tween()
+			tw.tween_property(p, "volume_db", -80.0, fade_time)
+			tw.tween_callback(p.stop.bind())
+	_current_bgm_key = ""
 
-func play_sfx_name(sfx_name: String) -> void:
-	_ensure_players()
-	if not SFX_MAP.has(sfx_name):
+func set_music_volume(v) -> void:
+	music_volume = clampf(v, 0.0, 1.0)
+	_apply_volumes()
+	_save_settings()
+
+func set_sfx_volume(v) -> void:
+	sfx_volume = clampf(v, 0.0, 1.0)
+	_apply_volumes()
+	_save_settings()
+
+func set_master_volume(v) -> void:
+	master_volume = clampf(v, 0.0, 1.0)
+	_apply_volumes()
+	_save_settings()
+
+func get_volumes() -> Dictionary:
+	return {"master": master_volume, "music": music_volume, "sfx": sfx_volume}
+
+# ===== SFX =====
+
+func play_sfx(key, pitch_variance = 0.0) -> void:
+	if not SFX_PATHS.has(key):
 		return
-	var stream := _load_stream(str(SFX_MAP[sfx_name]))
+	var stream = _load_stream(SFX_PATHS[key])
 	if stream == null:
 		return
-	sfx_player.stream = stream
-	sfx_player.play()
+	
+	var player = null
+	for p in _sfx_pool:
+		if not p.playing:
+			player = p
+			break
+	if player == null:
+		player = _sfx_pool[0]
+	
+	player.stream = stream
+	if pitch_variance > 0:
+		player.pitch_scale = randf_range(1.0 - pitch_variance, 1.0 + pitch_variance)
+	else:
+		player.pitch_scale = 1.0
+	player.play()
 
-func _load_stream(path: String) -> AudioStream:
-	if _cache.has(path):
-		return _cache[path]
-	if not ResourceLoader.exists(path):
-		return null
-	var stream := load(path) as AudioStream
-	if stream != null:
-		_cache[path] = stream
-	return stream
+func play_sfx_name(sfx_name) -> void:
+	play_sfx(sfx_name)
+
+func _load_stream(path) -> AudioStream:
+	return load(path) as AudioStream
+
+# ===== Utils =====
+
+func linear_to_db(linear) -> float:
+	if linear <= 0.0:
+		return -80.0
+	return 20.0 * log(linear) / log(10.0)
+
+func db_to_linear(db) -> float:
+	return pow(10.0, db / 20.0)
