@@ -26,6 +26,11 @@ func _ready() -> void:
 	player.position = Vector2(480, 360)
 	hud = preload("res://scenes/ui/HUD.tscn").instantiate()
 	ui_layer.add_child(hud)
+	# 章节管理：加载默认章节
+	var cm := get_node("/root/ChapterManager")
+	cm.chapter_root = $ChapterRoot
+	cm.chapter_loaded.connect(_on_chapter_loaded)
+	cm.load_chapter("ch01_blackwind")
 	hud.show_objective("目标：走近 NPC，按 E 交谈；漫步荒野可能触发奇遇", 14.0)
 
 func _process(_delta: float) -> void:
@@ -144,6 +149,14 @@ func _on_battle_ended(result: String) -> void:
 	if hud != null:
 		hud.show_objective("战斗结束：%s" % result, 3.0)
 
+func _on_chapter_loaded(chapter_id: String) -> void:
+	var cm := get_node("/root/ChapterManager")
+	var ch: Dictionary = cm.get_chapter(chapter_id)
+	var sp: Vector2 = cm.get_spawn_point()
+	player.position = sp
+	if hud != null:
+		hud.show_objective("进入章节：" + str(ch.get("name", chapter_id)), 3.0)
+
 func _on_dialogue_started(_npc_id: String) -> void:
 	if hud != null:
 		hud.set_prompt("")
@@ -159,3 +172,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_node("/root/SaveManager").save_game()
 		if hud != null:
 			hud.show_objective("已保存", 2.0)
+	# Tab 切换章节（调试用）
+	if event is InputEventKey and event.pressed and event.keycode == KEY_TAB:
+		var cm := get_node("/root/ChapterManager")
+		var chapters: Array = cm.get_all_chapters()
+		var idx := 0
+		for i in range(chapters.size()):
+			if chapters[i]["id"] == cm.current_chapter_id:
+				idx = (i + 1) % chapters.size()
+				break
+		if cm.is_unlocked(chapters[idx]["id"]):
+			cm.load_chapter(chapters[idx]["id"])

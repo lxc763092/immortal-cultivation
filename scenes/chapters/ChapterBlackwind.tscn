@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/bg_field.png" id="1_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/actor/prop_tree.png" id="2_tree"]
+[ext_resource type="Texture2D" path="res://assets/sprites/actor/prop_rock.png" id="3_rock"]
+
+[node name="ChapterBlackwind" type="Node2D"]
+
+[node name="Ground" type="Sprite2D" parent="."]
+position = Vector2(512, 352)
+texture = ExtResource("1_bg")
+
+[node name="Props" type="Node2D" parent="."]
+
+[node name="Tree1" type="Sprite2D" parent="Props"]
+position = Vector2(200, 200)
+texture = ExtResource("2_tree")
+
+[node name="Tree2" type="Sprite2D" parent="Props"]
+position = Vector2(800, 500)
+texture = ExtResource("2_tree")
+
+[node name="Rock1" type="Sprite2D" parent="Props"]
+position = Vector2(600, 300)
+texture = ExtResource("3_rock")
+
+[node name="BossMarker" type="Node2D" parent="."]
+position = Vector2(850, 200)

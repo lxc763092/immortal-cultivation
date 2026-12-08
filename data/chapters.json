@@ -1,0 +1,24 @@
+{
+  "chapters": [
+    {
+      "id": "ch01_blackwind",
+      "name": "黑风山",
+      "description": "妖兽横行的深山，传说有上古洞府",
+      "scene": "res://scenes/chapters/ChapterBlackwind.tscn",
+      "pck": "res://build/ch01_blackwind.pck",
+      "boss": "黑风妖王",
+      "unlock_condition": "none",
+      "spawn_point": {"x": 480, "y": 360}
+    },
+    {
+      "id": "ch02_yellowwind",
+      "name": "黄风岭",
+      "description": "黄沙漫天，沙盗与妖灵并存",
+      "scene": "res://scenes/chapters/ChapterYellowwind.tscn",
+      "pck": "res://build/ch02_yellowwind.pck",
+      "boss": "黄风大圣",
+      "unlock_condition": "none",
+      "spawn_point": {"x": 512, "y": 400}
+    }
+  ]
+}
