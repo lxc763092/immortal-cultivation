@@ -6,13 +6,32 @@
       "type": "exploration",
       "description": "你在深山中发现了一个隐藏的洞穴，入口处刻着古老的文字。",
       "choices": [
-        {"text": "进入洞穴", "result": "find_treasure", "probability": 0.6},
-        {"text": "观察入口", "result": "find_clue", "probability": 0.3},
-        {"text": "离开", "result": "nothing", "probability": 1.0}
+        {
+          "text": "进入洞穴",
+          "result": "find_treasure",
+          "probability": 0.6
+        },
+        {
+          "text": "观察入口",
+          "result": "find_clue",
+          "probability": 0.3
+        },
+        {
+          "text": "离开",
+          "result": "nothing",
+          "probability": 1.0
+        }
       ],
       "rewards": {
-        "find_treasure": {"item": "ancient_map", "count": 1, "exp": 50},
-        "find_clue": {"exp": 20, "morality": 5},
+        "find_treasure": {
+          "item": "ancient_map",
+          "count": 1,
+          "exp": 50
+        },
+        "find_clue": {
+          "exp": 20,
+          "morality": 5
+        },
         "nothing": {}
       }
     },
@@ -22,15 +41,42 @@
       "type": "social",
       "description": "路上遇到一个衣衫褴褛的老人，他向你乞讨。",
       "choices": [
-        {"text": "给他灵石", "result": "kind", "probability": 1.0},
-        {"text": "给他食物", "result": "kind", "probability": 1.0},
-        {"text": "无视他", "result": "cold", "probability": 1.0},
-        {"text": "抢夺他的东西", "result": "evil", "probability": 1.0}
+        {
+          "text": "给他灵石",
+          "result": "kind",
+          "probability": 1.0
+        },
+        {
+          "text": "给他食物",
+          "result": "kind",
+          "probability": 1.0
+        },
+        {
+          "text": "无视他",
+          "result": "cold",
+          "probability": 1.0
+        },
+        {
+          "text": "抢夺他的东西",
+          "result": "evil",
+          "probability": 1.0
+        }
       ],
       "rewards": {
-        "kind": {"morality": 10, "exp": 30, "item": "basic_manual", "count": 1},
-        "cold": {"morality": -5},
-        "evil": {"morality": -20, "item": "blood_flower", "count": 2}
+        "kind": {
+          "morality": 10,
+          "exp": 30,
+          "item": "basic_manual",
+          "count": 1
+        },
+        "cold": {
+          "morality": -5
+        },
+        "evil": {
+          "morality": -20,
+          "item": "blood_flower",
+          "count": 2
+        }
       }
     },
     {
@@ -39,14 +85,38 @@
       "type": "combat",
       "description": "一只受伤的灵兽挡在路中央，它似乎在保护什么东西。",
       "choices": [
-        {"text": "帮助灵兽", "result": "help", "probability": 0.7},
-        {"text": "攻击灵兽", "result": "attack", "probability": 0.8},
-        {"text": "绕道而行", "result": "avoid", "probability": 1.0}
+        {
+          "text": "帮助灵兽",
+          "result": "help",
+          "probability": 0.7
+        },
+        {
+          "text": "攻击灵兽",
+          "result": "attack",
+          "probability": 0.8
+        },
+        {
+          "text": "绕道而行",
+          "result": "avoid",
+          "probability": 1.0
+        }
       ],
       "rewards": {
-        "help": {"morality": 15, "item": "spirit_herb", "count": 3, "exp": 40},
-        "attack": {"item": "beast_core", "count": 1, "morality": -10, "exp": 60},
-        "avoid": {"exp": 10}
+        "help": {
+          "morality": 15,
+          "item": "spirit_herb",
+          "count": 3,
+          "exp": 40
+        },
+        "attack": {
+          "item": "beast_core",
+          "count": 1,
+          "morality": -10,
+          "exp": 60
+        },
+        "avoid": {
+          "exp": 10
+        }
       }
     },
     {
@@ -55,13 +125,33 @@
       "type": "exploration",
       "description": "你发现了一处上古遗迹，石壁上记载着失传的功法。",
       "choices": [
-        {"text": "研究石壁", "result": "learn", "probability": 0.5},
-        {"text": "搜索周围", "result": "search", "probability": 0.6},
-        {"text": "原路返回", "result": "leave", "probability": 1.0}
+        {
+          "text": "研究石壁",
+          "result": "learn",
+          "probability": 0.5
+        },
+        {
+          "text": "搜索周围",
+          "result": "search",
+          "probability": 0.6
+        },
+        {
+          "text": "原路返回",
+          "result": "leave",
+          "probability": 1.0
+        }
       ],
       "rewards": {
-        "learn": {"skill": "ancient_art", "exp": 100, "morality": 5},
-        "search": {"item": "ancient_root", "count": 2, "exp": 30},
+        "learn": {
+          "skill": "ancient_art",
+          "exp": 100,
+          "morality": 5
+        },
+        "search": {
+          "item": "ancient_root",
+          "count": 2,
+          "exp": 30
+        },
         "leave": {}
       }
     },
@@ -71,14 +161,38 @@
       "type": "combat",
       "description": "一支商队被山贼围攻，他们向你求救。",
       "choices": [
-        {"text": "出手相助", "result": "rescue", "probability": 0.7},
-        {"text": "坐观其变", "result": "watch", "probability": 1.0},
-        {"text": "趁机劫掠", "result": "rob", "probability": 0.9}
+        {
+          "text": "出手相助",
+          "result": "rescue",
+          "probability": 0.7
+        },
+        {
+          "text": "坐观其变",
+          "result": "watch",
+          "probability": 1.0
+        },
+        {
+          "text": "趁机劫掠",
+          "result": "rob",
+          "probability": 0.9
+        }
       ],
       "rewards": {
-        "rescue": {"morality": 20, "item": "spirit_stones", "count": 100, "exp": 80},
-        "watch": {"morality": -5},
-        "rob": {"item": "spirit_stones", "count": 200, "morality": -30, "exp": 50}
+        "rescue": {
+          "morality": 20,
+          "item": "spirit_stones",
+          "count": 100,
+          "exp": 80
+        },
+        "watch": {
+          "morality": -5
+        },
+        "rob": {
+          "item": "spirit_stones",
+          "count": 200,
+          "morality": -30,
+          "exp": 50
+        }
       }
     },
     {
@@ -87,14 +201,36 @@
       "type": "special",
       "description": "你在修炼时陷入梦境，梦中出现一位仙人。",
       "choices": [
-        {"text": "听从仙人教诲", "result": "learn", "probability": 0.6},
-        {"text": "询问仙人身份", "result": "question", "probability": 0.4},
-        {"text": "强行醒来", "result": "wake", "probability": 1.0}
+        {
+          "text": "听从仙人教诲",
+          "result": "learn",
+          "probability": 0.6
+        },
+        {
+          "text": "询问仙人身份",
+          "result": "question",
+          "probability": 0.4
+        },
+        {
+          "text": "强行醒来",
+          "result": "wake",
+          "probability": 1.0
+        }
       ],
       "rewards": {
-        "learn": {"skill": "dream_art", "exp": 150, "morality": 10},
-        "question": {"exp": 50, "item": "phoenix_feather", "count": 1},
-        "wake": {"exp": 20}
+        "learn": {
+          "skill": "dream_art",
+          "exp": 150,
+          "morality": 10
+        },
+        "question": {
+          "exp": 50,
+          "item": "phoenix_feather",
+          "count": 1
+        },
+        "wake": {
+          "exp": 20
+        }
       }
     },
     {
@@ -103,14 +239,37 @@
       "type": "special",
       "description": "血月当空，天地灵气暴动，你感到体内血能蠢蠢欲动。",
       "choices": [
-        {"text": "吸收血月能量", "result": "absorb", "probability": 0.5},
-        {"text": "压制血能", "result": "suppress", "probability": 0.8},
-        {"text": "借机突破", "result": "breakthrough", "probability": 0.3}
+        {
+          "text": "吸收血月能量",
+          "result": "absorb",
+          "probability": 0.5
+        },
+        {
+          "text": "压制血能",
+          "result": "suppress",
+          "probability": 0.8
+        },
+        {
+          "text": "借机突破",
+          "result": "breakthrough",
+          "probability": 0.3
+        }
       ],
       "rewards": {
-        "absorb": {"blood_power": 30, "morality": -15, "exp": 60},
-        "suppress": {"morality": 10, "exp": 40},
-        "breakthrough": {"breakthrough": 1, "exp": 200, "morality": -5}
+        "absorb": {
+          "blood_power": 30,
+          "morality": -15,
+          "exp": 60
+        },
+        "suppress": {
+          "morality": 10,
+          "exp": 40
+        },
+        "breakthrough": {
+          "breakthrough": 1,
+          "exp": 200,
+          "morality": -5
+        }
       }
     },
     {
@@ -119,13 +278,32 @@
       "type": "social",
       "description": "一位仙子从天而降，她似乎在寻找什么。",
       "choices": [
-        {"text": "主动询问", "result": "ask", "probability": 0.6},
-        {"text": "默默观察", "result": "observe", "probability": 0.8},
-        {"text": "离开", "result": "leave", "probability": 1.0}
+        {
+          "text": "主动询问",
+          "result": "ask",
+          "probability": 0.6
+        },
+        {
+          "text": "默默观察",
+          "result": "observe",
+          "probability": 0.8
+        },
+        {
+          "text": "离开",
+          "result": "leave",
+          "probability": 1.0
+        }
       ],
       "rewards": {
-        "ask": {"relationship": 10, "item": "moon_flower", "count": 2, "exp": 70},
-        "observe": {"exp": 30},
+        "ask": {
+          "relationship": 10,
+          "item": "moon_flower",
+          "count": 2,
+          "exp": 70
+        },
+        "observe": {
+          "exp": 30
+        },
         "leave": {}
       }
     },
@@ -135,14 +313,36 @@
       "type": "combat",
       "description": "一个魔修拦住你的去路，他要求你交出血煞丹。",
       "choices": [
-        {"text": "交出丹药", "result": "give", "probability": 1.0},
-        {"text": "拒绝并战斗", "result": "fight", "probability": 0.6},
-        {"text": "逃跑", "result": "flee", "probability": 0.8}
+        {
+          "text": "交出丹药",
+          "result": "give",
+          "probability": 1.0
+        },
+        {
+          "text": "拒绝并战斗",
+          "result": "fight",
+          "probability": 0.6
+        },
+        {
+          "text": "逃跑",
+          "result": "flee",
+          "probability": 0.8
+        }
       ],
       "rewards": {
-        "give": {"morality": -5, "exp": 10},
-        "fight": {"morality": 15, "exp": 120, "item": "blood_flower", "count": 3},
-        "flee": {"exp": 5}
+        "give": {
+          "morality": -5,
+          "exp": 10
+        },
+        "fight": {
+          "morality": 15,
+          "exp": 120,
+          "item": "blood_flower",
+          "count": 3
+        },
+        "flee": {
+          "exp": 5
+        }
       }
     },
     {
@@ -151,14 +351,1159 @@
       "type": "exploration",
       "description": "你发现了一处灵泉，泉水散发着浓郁的灵气。",
       "choices": [
-        {"text": "饮用泉水", "result": "drink", "probability": 0.7},
-        {"text": "收集泉水", "result": "collect", "probability": 0.9},
-        {"text": "在旁边修炼", "result": "cultivate", "probability": 0.8}
+        {
+          "text": "饮用泉水",
+          "result": "drink",
+          "probability": 0.7
+        },
+        {
+          "text": "收集泉水",
+          "result": "collect",
+          "probability": 0.9
+        },
+        {
+          "text": "在旁边修炼",
+          "result": "cultivate",
+          "probability": 0.8
+        }
       ],
       "rewards": {
-        "drink": {"hp": 50, "mp": 30, "exp": 40},
-        "collect": {"item": "spirit_water", "count": 3, "exp": 20},
-        "cultivate": {"exp": 80, "morality": 5}
+        "drink": {
+          "hp": 50,
+          "mp": 30,
+          "exp": 40
+        },
+        "collect": {
+          "item": "spirit_water",
+          "count": 3,
+          "exp": 20
+        },
+        "cultivate": {
+          "exp": 80,
+          "morality": 5
+        }
+      }
+    },
+    {
+      "id": "enc_exp_01",
+      "name": "古墓探秘 1",
+      "type": "exploration",
+      "description": "你在荒野中发现一座 ancient tomb，墓门半开，阴风阵阵。",
+      "choices": [
+        {
+          "text": "进入墓穴",
+          "result": "enter",
+          "probability": 0.5
+        },
+        {
+          "text": "在门口探查",
+          "result": "inspect",
+          "probability": 0.7
+        },
+        {
+          "text": "离开",
+          "result": "leave",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "enter": {
+          "item": "tomb_jade",
+          "count": 1,
+          "exp": 80,
+          "morality": -5
+        },
+        "inspect": {
+          "exp": 30,
+          "item": "clue_scroll",
+          "count": 1
+        },
+        "leave": {}
+      }
+    },
+    {
+      "id": "enc_soc_02",
+      "name": "落难修士 2",
+      "type": "social",
+      "description": "一名修士被妖兽所伤，倒在路上，向你求救。",
+      "choices": [
+        {
+          "text": "施救",
+          "result": "heal",
+          "probability": 1.0
+        },
+        {
+          "text": "询问详情",
+          "result": "ask",
+          "probability": 0.8
+        },
+        {
+          "text": "无视",
+          "result": "ignore",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "heal": {
+          "morality": 15,
+          "exp": 50,
+          "item": "gratitude_token",
+          "count": 1
+        },
+        "ask": {
+          "exp": 20,
+          "morality": 5
+        },
+        "ignore": {
+          "morality": -10
+        }
+      }
+    },
+    {
+      "id": "enc_com_03",
+      "name": "妖兽袭击 3",
+      "type": "combat",
+      "description": "一只妖兽突然从林中窜出，向你扑来！",
+      "choices": [
+        {
+          "text": "迎战",
+          "result": "fight",
+          "probability": 0.7
+        },
+        {
+          "text": "闪避",
+          "result": "dodge",
+          "probability": 0.8
+        },
+        {
+          "text": "逃跑",
+          "result": "flee",
+          "probability": 0.9
+        }
+      ],
+      "rewards": {
+        "fight": {
+          "morality": 10,
+          "exp": 90,
+          "item": "beast_fang",
+          "count": 2
+        },
+        "dodge": {
+          "exp": 30
+        },
+        "flee": {
+          "exp": 5
+        }
+      }
+    },
+    {
+      "id": "enc_spe_04",
+      "name": "雷劫降临 4",
+      "type": "special",
+      "description": "天空突然乌云密布，雷劫似乎要降临到你身上。",
+      "choices": [
+        {
+          "text": "硬抗雷劫",
+          "result": "resist",
+          "probability": 0.4
+        },
+        {
+          "text": "寻找掩护",
+          "result": "shelter",
+          "probability": 0.7
+        },
+        {
+          "text": "运转功法",
+          "result": "cultivate",
+          "probability": 0.6
+        }
+      ],
+      "rewards": {
+        "resist": {
+          "exp": 200,
+          "breakthrough": 1,
+          "morality": 5
+        },
+        "shelter": {
+          "exp": 30
+        },
+        "cultivate": {
+          "exp": 120,
+          "mp": 20
+        }
+      }
+    },
+    {
+      "id": "enc_exp_05",
+      "name": "灵药园 5",
+      "type": "exploration",
+      "description": "你发现了一片被阵法保护的灵药园，药香扑鼻。",
+      "choices": [
+        {
+          "text": "破解阵法",
+          "result": "break",
+          "probability": 0.4
+        },
+        {
+          "text": "采集边缘",
+          "result": "gather",
+          "probability": 0.8
+        },
+        {
+          "text": "离开",
+          "result": "leave",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "break": {
+          "item": "spirit_grass",
+          "count": 5,
+          "exp": 60,
+          "morality": -5
+        },
+        "gather": {
+          "item": "spirit_grass",
+          "count": 2,
+          "exp": 30
+        },
+        "leave": {}
+      }
+    },
+    {
+      "id": "enc_soc_06",
+      "name": "门派使者 6",
+      "type": "social",
+      "description": "一位门派使者带来邀请，希望你加入他们的宗门。",
+      "choices": [
+        {
+          "text": "接受邀请",
+          "result": "join",
+          "probability": 1.0
+        },
+        {
+          "text": "婉拒",
+          "result": "decline",
+          "probability": 1.0
+        },
+        {
+          "text": "询问条件",
+          "result": "ask",
+          "probability": 0.9
+        }
+      ],
+      "rewards": {
+        "join": {
+          "morality": 5,
+          "exp": 50,
+          "item": "sect_token",
+          "count": 1
+        },
+        "decline": {
+          "morality": 0
+        },
+        "ask": {
+          "exp": 20,
+          "morality": 3
+        }
+      }
+    },
+    {
+      "id": "enc_com_07",
+      "name": "山贼劫道 7",
+      "type": "combat",
+      "description": "一群山贼拦住去路，要求交出身上的宝物。",
+      "choices": [
+        {
+          "text": "交出宝物",
+          "result": "give",
+          "probability": 1.0
+        },
+        {
+          "text": "反抗",
+          "result": "fight",
+          "probability": 0.6
+        },
+        {
+          "text": "智取",
+          "result": "trick",
+          "probability": 0.5
+        }
+      ],
+      "rewards": {
+        "give": {
+          "morality": -10,
+          "exp": 5
+        },
+        "fight": {
+          "morality": 15,
+          "exp": 100,
+          "item": "bandit_loot",
+          "count": 1
+        },
+        "trick": {
+          "exp": 40,
+          "morality": 5
+        }
+      }
+    },
+    {
+      "id": "enc_exp_08",
+      "name": "仙人洞府 8",
+      "type": "exploration",
+      "description": "你 stumbled upon an ancient immortal's cave dwelling, still glowing with faint spiritual energy.",
+      "choices": [
+        {
+          "text": "进入洞府",
+          "result": "enter",
+          "probability": 0.5
+        },
+        {
+          "text": "在门口修炼",
+          "result": "cultivate",
+          "probability": 0.8
+        },
+        {
+          "text": "离开",
+          "result": "leave",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "enter": {
+          "item": "immortal_artifact",
+          "count": 1,
+          "exp": 150,
+          "morality": 5
+        },
+        "cultivate": {
+          "exp": 60,
+          "mp": 20
+        },
+        "leave": {}
+      }
+    },
+    {
+      "id": "enc_spe_09",
+      "name": "月圆之夜 9",
+      "type": "special",
+      "description": "月圆之夜，你感到体内灵力异常活跃。",
+      "choices": [
+        {
+          "text": "修炼",
+          "result": "cultivate",
+          "probability": 0.8
+        },
+        {
+          "text": "炼丹",
+          "result": "alchemy",
+          "probability": 0.6
+        },
+        {
+          "text": "休息",
+          "result": "rest",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "cultivate": {
+          "exp": 100,
+          "mp": 30
+        },
+        "alchemy": {
+          "item": "moon_pill",
+          "count": 2,
+          "exp": 50
+        },
+        "rest": {
+          "hp": 30,
+          "mp": 20
+        }
+      }
+    },
+    {
+      "id": "enc_soc_10",
+      "name": "神秘商人 10",
+      "type": "social",
+      "description": "一个神秘商人出现，他卖的东西似乎都不寻常。",
+      "choices": [
+        {
+          "text": "购买",
+          "result": "buy",
+          "probability": 0.9
+        },
+        {
+          "text": "交易",
+          "result": "trade",
+          "probability": 0.7
+        },
+        {
+          "text": "离开",
+          "result": "leave",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "buy": {
+          "item": "mystery_box",
+          "count": 1,
+          "exp": 20,
+          "spirit_stones": -50
+        },
+        "trade": {
+          "item": "rare_herb",
+          "count": 2,
+          "exp": 30
+        },
+        "leave": {}
+      }
+    },
+    {
+      "id": "enc_exp_11",
+      "name": "古墓探秘 11",
+      "type": "exploration",
+      "description": "你在荒野中发现一座 ancient tomb，墓门半开，阴风阵阵。",
+      "choices": [
+        {
+          "text": "进入墓穴",
+          "result": "enter",
+          "probability": 0.5
+        },
+        {
+          "text": "在门口探查",
+          "result": "inspect",
+          "probability": 0.7
+        },
+        {
+          "text": "离开",
+          "result": "leave",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "enter": {
+          "item": "tomb_jade",
+          "count": 1,
+          "exp": 80,
+          "morality": -5
+        },
+        "inspect": {
+          "exp": 30,
+          "item": "clue_scroll",
+          "count": 1
+        },
+        "leave": {}
+      }
+    },
+    {
+      "id": "enc_soc_12",
+      "name": "落难修士 12",
+      "type": "social",
+      "description": "一名修士被妖兽所伤，倒在路上，向你求救。",
+      "choices": [
+        {
+          "text": "施救",
+          "result": "heal",
+          "probability": 1.0
+        },
+        {
+          "text": "询问详情",
+          "result": "ask",
+          "probability": 0.8
+        },
+        {
+          "text": "无视",
+          "result": "ignore",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "heal": {
+          "morality": 15,
+          "exp": 50,
+          "item": "gratitude_token",
+          "count": 1
+        },
+        "ask": {
+          "exp": 20,
+          "morality": 5
+        },
+        "ignore": {
+          "morality": -10
+        }
+      }
+    },
+    {
+      "id": "enc_com_13",
+      "name": "妖兽袭击 13",
+      "type": "combat",
+      "description": "一只妖兽突然从林中窜出，向你扑来！",
+      "choices": [
+        {
+          "text": "迎战",
+          "result": "fight",
+          "probability": 0.7
+        },
+        {
+          "text": "闪避",
+          "result": "dodge",
+          "probability": 0.8
+        },
+        {
+          "text": "逃跑",
+          "result": "flee",
+          "probability": 0.9
+        }
+      ],
+      "rewards": {
+        "fight": {
+          "morality": 10,
+          "exp": 90,
+          "item": "beast_fang",
+          "count": 2
+        },
+        "dodge": {
+          "exp": 30
+        },
+        "flee": {
+          "exp": 5
+        }
+      }
+    },
+    {
+      "id": "enc_spe_14",
+      "name": "雷劫降临 14",
+      "type": "special",
+      "description": "天空突然乌云密布，雷劫似乎要降临到你身上。",
+      "choices": [
+        {
+          "text": "硬抗雷劫",
+          "result": "resist",
+          "probability": 0.4
+        },
+        {
+          "text": "寻找掩护",
+          "result": "shelter",
+          "probability": 0.7
+        },
+        {
+          "text": "运转功法",
+          "result": "cultivate",
+          "probability": 0.6
+        }
+      ],
+      "rewards": {
+        "resist": {
+          "exp": 200,
+          "breakthrough": 1,
+          "morality": 5
+        },
+        "shelter": {
+          "exp": 30
+        },
+        "cultivate": {
+          "exp": 120,
+          "mp": 20
+        }
+      }
+    },
+    {
+      "id": "enc_exp_15",
+      "name": "灵药园 15",
+      "type": "exploration",
+      "description": "你发现了一片被阵法保护的灵药园，药香扑鼻。",
+      "choices": [
+        {
+          "text": "破解阵法",
+          "result": "break",
+          "probability": 0.4
+        },
+        {
+          "text": "采集边缘",
+          "result": "gather",
+          "probability": 0.8
+        },
+        {
+          "text": "离开",
+          "result": "leave",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "break": {
+          "item": "spirit_grass",
+          "count": 5,
+          "exp": 60,
+          "morality": -5
+        },
+        "gather": {
+          "item": "spirit_grass",
+          "count": 2,
+          "exp": 30
+        },
+        "leave": {}
+      }
+    },
+    {
+      "id": "enc_soc_16",
+      "name": "门派使者 16",
+      "type": "social",
+      "description": "一位门派使者带来邀请，希望你加入他们的宗门。",
+      "choices": [
+        {
+          "text": "接受邀请",
+          "result": "join",
+          "probability": 1.0
+        },
+        {
+          "text": "婉拒",
+          "result": "decline",
+          "probability": 1.0
+        },
+        {
+          "text": "询问条件",
+          "result": "ask",
+          "probability": 0.9
+        }
+      ],
+      "rewards": {
+        "join": {
+          "morality": 5,
+          "exp": 50,
+          "item": "sect_token",
+          "count": 1
+        },
+        "decline": {
+          "morality": 0
+        },
+        "ask": {
+          "exp": 20,
+          "morality": 3
+        }
+      }
+    },
+    {
+      "id": "enc_com_17",
+      "name": "山贼劫道 17",
+      "type": "combat",
+      "description": "一群山贼拦住去路，要求交出身上的宝物。",
+      "choices": [
+        {
+          "text": "交出宝物",
+          "result": "give",
+          "probability": 1.0
+        },
+        {
+          "text": "反抗",
+          "result": "fight",
+          "probability": 0.6
+        },
+        {
+          "text": "智取",
+          "result": "trick",
+          "probability": 0.5
+        }
+      ],
+      "rewards": {
+        "give": {
+          "morality": -10,
+          "exp": 5
+        },
+        "fight": {
+          "morality": 15,
+          "exp": 100,
+          "item": "bandit_loot",
+          "count": 1
+        },
+        "trick": {
+          "exp": 40,
+          "morality": 5
+        }
+      }
+    },
+    {
+      "id": "enc_exp_18",
+      "name": "仙人洞府 18",
+      "type": "exploration",
+      "description": "你 stumbled upon an ancient immortal's cave dwelling, still glowing with faint spiritual energy.",
+      "choices": [
+        {
+          "text": "进入洞府",
+          "result": "enter",
+          "probability": 0.5
+        },
+        {
+          "text": "在门口修炼",
+          "result": "cultivate",
+          "probability": 0.8
+        },
+        {
+          "text": "离开",
+          "result": "leave",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "enter": {
+          "item": "immortal_artifact",
+          "count": 1,
+          "exp": 150,
+          "morality": 5
+        },
+        "cultivate": {
+          "exp": 60,
+          "mp": 20
+        },
+        "leave": {}
+      }
+    },
+    {
+      "id": "enc_spe_19",
+      "name": "月圆之夜 19",
+      "type": "special",
+      "description": "月圆之夜，你感到体内灵力异常活跃。",
+      "choices": [
+        {
+          "text": "修炼",
+          "result": "cultivate",
+          "probability": 0.8
+        },
+        {
+          "text": "炼丹",
+          "result": "alchemy",
+          "probability": 0.6
+        },
+        {
+          "text": "休息",
+          "result": "rest",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "cultivate": {
+          "exp": 100,
+          "mp": 30
+        },
+        "alchemy": {
+          "item": "moon_pill",
+          "count": 2,
+          "exp": 50
+        },
+        "rest": {
+          "hp": 30,
+          "mp": 20
+        }
+      }
+    },
+    {
+      "id": "enc_soc_20",
+      "name": "神秘商人 20",
+      "type": "social",
+      "description": "一个神秘商人出现，他卖的东西似乎都不寻常。",
+      "choices": [
+        {
+          "text": "购买",
+          "result": "buy",
+          "probability": 0.9
+        },
+        {
+          "text": "交易",
+          "result": "trade",
+          "probability": 0.7
+        },
+        {
+          "text": "离开",
+          "result": "leave",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "buy": {
+          "item": "mystery_box",
+          "count": 1,
+          "exp": 20,
+          "spirit_stones": -50
+        },
+        "trade": {
+          "item": "rare_herb",
+          "count": 2,
+          "exp": 30
+        },
+        "leave": {}
+      }
+    },
+    {
+      "id": "enc_exp_21",
+      "name": "古墓探秘 21",
+      "type": "exploration",
+      "description": "你在荒野中发现一座 ancient tomb，墓门半开，阴风阵阵。",
+      "choices": [
+        {
+          "text": "进入墓穴",
+          "result": "enter",
+          "probability": 0.5
+        },
+        {
+          "text": "在门口探查",
+          "result": "inspect",
+          "probability": 0.7
+        },
+        {
+          "text": "离开",
+          "result": "leave",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "enter": {
+          "item": "tomb_jade",
+          "count": 1,
+          "exp": 80,
+          "morality": -5
+        },
+        "inspect": {
+          "exp": 30,
+          "item": "clue_scroll",
+          "count": 1
+        },
+        "leave": {}
+      }
+    },
+    {
+      "id": "enc_soc_22",
+      "name": "落难修士 22",
+      "type": "social",
+      "description": "一名修士被妖兽所伤，倒在路上，向你求救。",
+      "choices": [
+        {
+          "text": "施救",
+          "result": "heal",
+          "probability": 1.0
+        },
+        {
+          "text": "询问详情",
+          "result": "ask",
+          "probability": 0.8
+        },
+        {
+          "text": "无视",
+          "result": "ignore",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "heal": {
+          "morality": 15,
+          "exp": 50,
+          "item": "gratitude_token",
+          "count": 1
+        },
+        "ask": {
+          "exp": 20,
+          "morality": 5
+        },
+        "ignore": {
+          "morality": -10
+        }
+      }
+    },
+    {
+      "id": "enc_com_23",
+      "name": "妖兽袭击 23",
+      "type": "combat",
+      "description": "一只妖兽突然从林中窜出，向你扑来！",
+      "choices": [
+        {
+          "text": "迎战",
+          "result": "fight",
+          "probability": 0.7
+        },
+        {
+          "text": "闪避",
+          "result": "dodge",
+          "probability": 0.8
+        },
+        {
+          "text": "逃跑",
+          "result": "flee",
+          "probability": 0.9
+        }
+      ],
+      "rewards": {
+        "fight": {
+          "morality": 10,
+          "exp": 90,
+          "item": "beast_fang",
+          "count": 2
+        },
+        "dodge": {
+          "exp": 30
+        },
+        "flee": {
+          "exp": 5
+        }
+      }
+    },
+    {
+      "id": "enc_spe_24",
+      "name": "雷劫降临 24",
+      "type": "special",
+      "description": "天空突然乌云密布，雷劫似乎要降临到你身上。",
+      "choices": [
+        {
+          "text": "硬抗雷劫",
+          "result": "resist",
+          "probability": 0.4
+        },
+        {
+          "text": "寻找掩护",
+          "result": "shelter",
+          "probability": 0.7
+        },
+        {
+          "text": "运转功法",
+          "result": "cultivate",
+          "probability": 0.6
+        }
+      ],
+      "rewards": {
+        "resist": {
+          "exp": 200,
+          "breakthrough": 1,
+          "morality": 5
+        },
+        "shelter": {
+          "exp": 30
+        },
+        "cultivate": {
+          "exp": 120,
+          "mp": 20
+        }
+      }
+    },
+    {
+      "id": "enc_exp_25",
+      "name": "灵药园 25",
+      "type": "exploration",
+      "description": "你发现了一片被阵法保护的灵药园，药香扑鼻。",
+      "choices": [
+        {
+          "text": "破解阵法",
+          "result": "break",
+          "probability": 0.4
+        },
+        {
+          "text": "采集边缘",
+          "result": "gather",
+          "probability": 0.8
+        },
+        {
+          "text": "离开",
+          "result": "leave",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "break": {
+          "item": "spirit_grass",
+          "count": 5,
+          "exp": 60,
+          "morality": -5
+        },
+        "gather": {
+          "item": "spirit_grass",
+          "count": 2,
+          "exp": 30
+        },
+        "leave": {}
+      }
+    },
+    {
+      "id": "enc_soc_26",
+      "name": "门派使者 26",
+      "type": "social",
+      "description": "一位门派使者带来邀请，希望你加入他们的宗门。",
+      "choices": [
+        {
+          "text": "接受邀请",
+          "result": "join",
+          "probability": 1.0
+        },
+        {
+          "text": "婉拒",
+          "result": "decline",
+          "probability": 1.0
+        },
+        {
+          "text": "询问条件",
+          "result": "ask",
+          "probability": 0.9
+        }
+      ],
+      "rewards": {
+        "join": {
+          "morality": 5,
+          "exp": 50,
+          "item": "sect_token",
+          "count": 1
+        },
+        "decline": {
+          "morality": 0
+        },
+        "ask": {
+          "exp": 20,
+          "morality": 3
+        }
+      }
+    },
+    {
+      "id": "enc_com_27",
+      "name": "山贼劫道 27",
+      "type": "combat",
+      "description": "一群山贼拦住去路，要求交出身上的宝物。",
+      "choices": [
+        {
+          "text": "交出宝物",
+          "result": "give",
+          "probability": 1.0
+        },
+        {
+          "text": "反抗",
+          "result": "fight",
+          "probability": 0.6
+        },
+        {
+          "text": "智取",
+          "result": "trick",
+          "probability": 0.5
+        }
+      ],
+      "rewards": {
+        "give": {
+          "morality": -10,
+          "exp": 5
+        },
+        "fight": {
+          "morality": 15,
+          "exp": 100,
+          "item": "bandit_loot",
+          "count": 1
+        },
+        "trick": {
+          "exp": 40,
+          "morality": 5
+        }
+      }
+    },
+    {
+      "id": "enc_exp_28",
+      "name": "仙人洞府 28",
+      "type": "exploration",
+      "description": "你 stumbled upon an ancient immortal's cave dwelling, still glowing with faint spiritual energy.",
+      "choices": [
+        {
+          "text": "进入洞府",
+          "result": "enter",
+          "probability": 0.5
+        },
+        {
+          "text": "在门口修炼",
+          "result": "cultivate",
+          "probability": 0.8
+        },
+        {
+          "text": "离开",
+          "result": "leave",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "enter": {
+          "item": "immortal_artifact",
+          "count": 1,
+          "exp": 150,
+          "morality": 5
+        },
+        "cultivate": {
+          "exp": 60,
+          "mp": 20
+        },
+        "leave": {}
+      }
+    },
+    {
+      "id": "enc_spe_29",
+      "name": "月圆之夜 29",
+      "type": "special",
+      "description": "月圆之夜，你感到体内灵力异常活跃。",
+      "choices": [
+        {
+          "text": "修炼",
+          "result": "cultivate",
+          "probability": 0.8
+        },
+        {
+          "text": "炼丹",
+          "result": "alchemy",
+          "probability": 0.6
+        },
+        {
+          "text": "休息",
+          "result": "rest",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "cultivate": {
+          "exp": 100,
+          "mp": 30
+        },
+        "alchemy": {
+          "item": "moon_pill",
+          "count": 2,
+          "exp": 50
+        },
+        "rest": {
+          "hp": 30,
+          "mp": 20
+        }
+      }
+    },
+    {
+      "id": "enc_soc_30",
+      "name": "神秘商人 30",
+      "type": "social",
+      "description": "一个神秘商人出现，他卖的东西似乎都不寻常。",
+      "choices": [
+        {
+          "text": "购买",
+          "result": "buy",
+          "probability": 0.9
+        },
+        {
+          "text": "交易",
+          "result": "trade",
+          "probability": 0.7
+        },
+        {
+          "text": "离开",
+          "result": "leave",
+          "probability": 1.0
+        }
+      ],
+      "rewards": {
+        "buy": {
+          "item": "mystery_box",
+          "count": 1,
+          "exp": 20,
+          "spirit_stones": -50
+        },
+        "trade": {
+          "item": "rare_herb",
+          "count": 2,
+          "exp": 30
+        },
+        "leave": {}
       }
     }
   ]

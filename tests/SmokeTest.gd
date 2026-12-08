@@ -43,9 +43,9 @@ func _test_autoloads() -> void:
 func _test_data() -> void:
 	print("[2] 数据")
 	var em: Node = get_node("/root/EncounterManager")
-	check(em.encounter_table.size() == 10, "奇遇 10 条，实际 %d" % em.encounter_table.size())
+	check(em.encounter_table.size() == 40, "奇遇 10 条，实际 %d" % em.encounter_table.size())
 	var dm: Node = get_node("/root/DialogueManager")
-	check(dm.npcs.size() == 5, "NPC 5 个，实际 %d" % dm.npcs.size())
+	check(dm.npcs.size() == 12, "NPC 5 个，实际 %d" % dm.npcs.size())
 	var econ: Node = get_node("/root/EconomyManager")
 	check(econ.shop_prices.size() >= 3, "商店 >=3，实际 %d" % econ.shop_prices.size())
 	var inv: Node = get_node("/root/InventoryManager")

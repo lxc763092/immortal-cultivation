@@ -12,22 +12,50 @@
         "greeting": {
           "text": "你就是新入门的弟子？青云宗不收无能之辈，先通过入门试炼再说。",
           "choices": [
-            {"id": "accept", "text": "弟子愿意接受试炼。", "next": "trial", "rel_delta": 5},
-            {"id": "ask", "text": "试炼内容是什么？", "next": "trial_info"},
-            {"id": "decline", "text": "弟子还需准备。", "next": "end"}
+            {
+              "id": "accept",
+              "text": "弟子愿意接受试炼。",
+              "next": "trial",
+              "rel_delta": 5
+            },
+            {
+              "id": "ask",
+              "text": "试炼内容是什么？",
+              "next": "trial_info"
+            },
+            {
+              "id": "decline",
+              "text": "弟子还需准备。",
+              "next": "end"
+            }
           ]
         },
         "trial_info": {
           "text": "试炼分为三关：心性、悟性、战力。通过者方可正式入门。",
           "choices": [
-            {"id": "accept", "text": "弟子明白了。", "next": "trial", "rel_delta": 3},
-            {"id": "leave", "text": "弟子告退。", "next": "end"}
+            {
+              "id": "accept",
+              "text": "弟子明白了。",
+              "next": "trial",
+              "rel_delta": 3
+            },
+            {
+              "id": "leave",
+              "text": "弟子告退。",
+              "next": "end"
+            }
           ]
         },
         "trial": {
           "text": "很好，去后山找守关长老。记住，青云宗的荣誉比生命更重要。",
           "choices": [
-            {"id": "thanks", "text": "弟子谨记。", "next": "end", "rel_delta": 5, "trigger_quest": "entrance_trial"}
+            {
+              "id": "thanks",
+              "text": "弟子谨记。",
+              "next": "end",
+              "rel_delta": 5,
+              "trigger_quest": "entrance_trial"
+            }
           ]
         }
       }
@@ -44,36 +72,92 @@
         "greeting": {
           "text": "年轻人，对炼丹感兴趣吗？丹道一途，需耐心与悟性。",
           "choices": [
-            {"id": "learn", "text": "请长老赐教。", "next": "teach", "rel_delta": 5},
-            {"id": "buy", "text": "想购买丹药。", "next": "shop"},
-            {"id": "leave", "text": "改日再来。", "next": "end"}
+            {
+              "id": "learn",
+              "text": "请长老赐教。",
+              "next": "teach",
+              "rel_delta": 5
+            },
+            {
+              "id": "buy",
+              "text": "想购买丹药。",
+              "next": "shop"
+            },
+            {
+              "id": "leave",
+              "text": "改日再来。",
+              "next": "end"
+            }
           ]
         },
         "teach": {
           "text": "炼丹如修心，需心无旁骛。先从基础丹方开始吧。",
           "choices": [
-            {"id": "accept", "text": "弟子愿意学习。", "next": "reward", "rel_delta": 10, "reward": {"item": "basic_manual", "count": 1}},
-            {"id": "ask", "text": "有哪些丹方？", "next": "recipes"}
+            {
+              "id": "accept",
+              "text": "弟子愿意学习。",
+              "next": "reward",
+              "rel_delta": 10,
+              "reward": {
+                "item": "basic_manual",
+                "count": 1
+              }
+            },
+            {
+              "id": "ask",
+              "text": "有哪些丹方？",
+              "next": "recipes"
+            }
           ]
         },
         "recipes": {
           "text": "回春丹、聚灵丹为基础。破境丹需特殊材料，暂不传授。",
           "choices": [
-            {"id": "ok", "text": "弟子明白了。", "next": "end", "rel_delta": 3}
+            {
+              "id": "ok",
+              "text": "弟子明白了。",
+              "next": "end",
+              "rel_delta": 3
+            }
           ]
         },
         "shop": {
           "text": "我这里有回春丹和聚灵丹，需要哪种？",
           "choices": [
-            {"id": "heal", "text": "回春丹 (30灵石)", "next": "end", "cost": 30, "gain": {"healing_pill": 1}},
-            {"id": "mana", "text": "聚灵丹 (50灵石)", "next": "end", "cost": 50, "gain": {"mana_pill": 1}},
-            {"id": "leave", "text": "暂时不买。", "next": "end"}
+            {
+              "id": "heal",
+              "text": "回春丹 (30灵石)",
+              "next": "end",
+              "cost": 30,
+              "gain": {
+                "healing_pill": 1
+              }
+            },
+            {
+              "id": "mana",
+              "text": "聚灵丹 (50灵石)",
+              "next": "end",
+              "cost": 50,
+              "gain": {
+                "mana_pill": 1
+              }
+            },
+            {
+              "id": "leave",
+              "text": "暂时不买。",
+              "next": "end"
+            }
           ]
         },
         "reward": {
           "text": "这是基础丹方，拿去好好练习。有不懂的再来找我。",
           "choices": [
-            {"id": "thanks", "text": "多谢长老。", "next": "end", "rel_delta": 5}
+            {
+              "id": "thanks",
+              "text": "多谢长老。",
+              "next": "end",
+              "rel_delta": 5
+            }
           ]
         }
       }
@@ -90,23 +174,56 @@
         "greeting": {
           "text": "又是新弟子？别挡路，我还要修炼。",
           "choices": [
-            {"id": "challenge", "text": "想与你切磋。", "next": "challenge", "rel_delta": -3},
-            {"id": "respect", "text": "剑法精妙，佩服。", "next": "respect", "rel_delta": 5},
-            {"id": "leave", "text": "打扰了。", "next": "end"}
+            {
+              "id": "challenge",
+              "text": "想与你切磋。",
+              "next": "challenge",
+              "rel_delta": -3
+            },
+            {
+              "id": "respect",
+              "text": "剑法精妙，佩服。",
+              "next": "respect",
+              "rel_delta": 5
+            },
+            {
+              "id": "leave",
+              "text": "打扰了。",
+              "next": "end"
+            }
           ]
         },
         "challenge": {
           "text": "有意思，那就让我看看你的本事。别死了。",
           "choices": [
-            {"id": "fight", "text": "开始比试。", "next": "end", "trigger_battle": true},
-            {"id": "back", "text": "还是算了。", "next": "end", "rel_delta": -2}
+            {
+              "id": "fight",
+              "text": "开始比试。",
+              "next": "end",
+              "trigger_battle": true
+            },
+            {
+              "id": "back",
+              "text": "还是算了。",
+              "next": "end",
+              "rel_delta": -2
+            }
           ]
         },
         "respect": {
           "text": "哼，有点眼光。想学剑法？先证明你的实力。",
           "choices": [
-            {"id": "ok", "text": "我愿意一试。", "next": "challenge", "rel_delta": 3},
-            {"id": "leave", "text": "改日再议。", "next": "end"}
+            {
+              "id": "ok",
+              "text": "我愿意一试。",
+              "next": "challenge",
+              "rel_delta": 3
+            },
+            {
+              "id": "leave",
+              "text": "改日再议。",
+              "next": "end"
+            }
           ]
         }
       }
@@ -123,30 +240,82 @@
         "greeting": {
           "text": "正道小辈？别紧张，我只做生意，不杀人。",
           "choices": [
-            {"id": "trade", "text": "有什么好货？", "next": "trade", "rel_delta": 3},
-            {"id": "info", "text": "想打听消息。", "next": "info"},
-            {"id": "leave", "text": "告辞。", "next": "end"}
+            {
+              "id": "trade",
+              "text": "有什么好货？",
+              "next": "trade",
+              "rel_delta": 3
+            },
+            {
+              "id": "info",
+              "text": "想打听消息。",
+              "next": "info"
+            },
+            {
+              "id": "leave",
+              "text": "告辞。",
+              "next": "end"
+            }
           ]
         },
         "trade": {
           "text": "血煞丹、尸根、血花，都是好东西。价格公道。",
           "choices": [
-            {"id": "buy_blood", "text": "血煞丹 (80灵石)", "next": "end", "cost": 80, "gain": {"blood_pill": 1}, "rel_delta": 2},
-            {"id": "buy_flower", "text": "血花 (20灵石)", "next": "end", "cost": 20, "gain": {"blood_flower": 3}, "rel_delta": 2},
-            {"id": "leave", "text": "太贵了。", "next": "end", "rel_delta": -3}
+            {
+              "id": "buy_blood",
+              "text": "血煞丹 (80灵石)",
+              "next": "end",
+              "cost": 80,
+              "gain": {
+                "blood_pill": 1
+              },
+              "rel_delta": 2
+            },
+            {
+              "id": "buy_flower",
+              "text": "血花 (20灵石)",
+              "next": "end",
+              "cost": 20,
+              "gain": {
+                "blood_flower": 3
+              },
+              "rel_delta": 2
+            },
+            {
+              "id": "leave",
+              "text": "太贵了。",
+              "next": "end",
+              "rel_delta": -3
+            }
           ]
         },
         "info": {
           "text": "消息可不是免费的。一百灵石，我告诉你一个秘密。",
           "choices": [
-            {"id": "pay", "text": "成交。", "next": "secret", "cost": 100, "rel_delta": 5},
-            {"id": "decline", "text": "太贵了。", "next": "end", "rel_delta": -2}
+            {
+              "id": "pay",
+              "text": "成交。",
+              "next": "secret",
+              "cost": 100,
+              "rel_delta": 5
+            },
+            {
+              "id": "decline",
+              "text": "太贵了。",
+              "next": "end",
+              "rel_delta": -2
+            }
           ]
         },
         "secret": {
           "text": "血月之夜，后山会出现上古遗迹。去不去，自己决定。",
           "choices": [
-            {"id": "thanks", "text": "多谢。", "next": "end", "rel_delta": 3}
+            {
+              "id": "thanks",
+              "text": "多谢。",
+              "next": "end",
+              "rel_delta": 3
+            }
           ]
         }
       }
@@ -163,27 +332,374 @@
         "greeting": {
           "text": "客官，万宝阁商品应有尽有，想看点什么？",
           "choices": [
-            {"id": "browse", "text": "浏览商品。", "next": "shop"},
-            {"id": "info", "text": "有什么稀有物品？", "next": "rare"},
-            {"id": "leave", "text": "下次再来。", "next": "end"}
+            {
+              "id": "browse",
+              "text": "浏览商品。",
+              "next": "shop"
+            },
+            {
+              "id": "info",
+              "text": "有什么稀有物品？",
+              "next": "rare"
+            },
+            {
+              "id": "leave",
+              "text": "下次再来。",
+              "next": "end"
+            }
           ]
         },
         "shop": {
           "text": "灵草、月光花、龙血、凤羽...应有尽有。",
           "choices": [
-            {"id": "buy_herb", "text": "灵草 (5灵石)", "next": "end", "cost": 5, "gain": {"spirit_herb": 5}},
-            {"id": "buy_flower", "text": "月光花 (15灵石)", "next": "end", "cost": 15, "gain": {"moon_flower": 2}},
-            {"id": "buy_blood", "text": "龙血 (50灵石)", "next": "end", "cost": 50, "gain": {"dragon_blood": 1}},
-            {"id": "leave", "text": "先不买。", "next": "end"}
+            {
+              "id": "buy_herb",
+              "text": "灵草 (5灵石)",
+              "next": "end",
+              "cost": 5,
+              "gain": {
+                "spirit_herb": 5
+              }
+            },
+            {
+              "id": "buy_flower",
+              "text": "月光花 (15灵石)",
+              "next": "end",
+              "cost": 15,
+              "gain": {
+                "moon_flower": 2
+              }
+            },
+            {
+              "id": "buy_blood",
+              "text": "龙血 (50灵石)",
+              "next": "end",
+              "cost": 50,
+              "gain": {
+                "dragon_blood": 1
+              }
+            },
+            {
+              "id": "leave",
+              "text": "先不买。",
+              "next": "end"
+            }
           ]
         },
         "rare": {
           "text": "稀有物品...凤凰羽、古根、尸根。价格不菲，但物有所值。",
           "choices": [
-            {"id": "buy_feather", "text": "凤凰羽 (200灵石)", "next": "end", "cost": 200, "gain": {"phoenix_feather": 1}},
-            {"id": "buy_root", "text": "古根 (150灵石)", "next": "end", "cost": 150, "gain": {"ancient_root": 2}},
-            {"id": "leave", "text": "太贵了。", "next": "end"}
+            {
+              "id": "buy_feather",
+              "text": "凤凰羽 (200灵石)",
+              "next": "end",
+              "cost": 200,
+              "gain": {
+                "phoenix_feather": 1
+              }
+            },
+            {
+              "id": "buy_root",
+              "text": "古根 (150灵石)",
+              "next": "end",
+              "cost": 150,
+              "gain": {
+                "ancient_root": 2
+              }
+            },
+            {
+              "id": "leave",
+              "text": "太贵了。",
+              "next": "end"
+            }
           ]
+        }
+      }
+    },
+    {
+      "id": "elder_chen",
+      "name": "陈长老",
+      "title": "传功长老",
+      "level": "金丹期",
+      "personality": "严厉、严谨",
+      "relationship": 20,
+      "default_dialogue": "greeting",
+      "dialogues": {
+        "greeting": {
+          "text": "新弟子？先从基础功法练起，不可好高骛远。",
+          "choices": [
+            {
+              "id": "accept",
+              "text": "弟子谨记。",
+              "next": "end",
+              "rel_delta": 3
+            },
+            {
+              "id": "ask",
+              "text": "长老可否指点一二？",
+              "next": "advice",
+              "rel_delta": 2
+            }
+          ],
+          "advice": {
+            "text": "修炼一途，稳扎稳打方能长久。",
+            "choices": [
+              {
+                "id": "thanks",
+                "text": "多谢长老。",
+                "next": "end"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "sister_lin",
+      "name": "林师姐",
+      "title": "内门弟子",
+      "level": "筑基期",
+      "personality": "温柔、热心",
+      "relationship": 40,
+      "default_dialogue": "greeting",
+      "dialogues": {
+        "greeting": {
+          "text": "你就是新来的师弟？有什么不懂的可以问我。",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "师姐可否带我熟悉宗门？",
+              "next": "tour",
+              "rel_delta": 5
+            },
+            {
+              "id": "thanks",
+              "text": "多谢师姐。",
+              "next": "end"
+            }
+          ],
+          "tour": {
+            "text": "宗门分为外门、内门、核心三区，随我来。",
+            "choices": [
+              {
+                "id": "ok",
+                "text": "好的。",
+                "next": "end"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "uncle_wang",
+      "name": "王叔",
+      "title": "杂役管事",
+      "level": "练气期",
+      "personality": "和蔼、勤恳",
+      "relationship": 50,
+      "default_dialogue": "greeting",
+      "dialogues": {
+        "greeting": {
+          "text": " young man, 需要帮忙吗？杂役房就在那边。",
+          "choices": [
+            {
+              "id": "ask",
+              "text": "王叔，宗门有什么任务？",
+              "next": "tasks",
+              "rel_delta": 2
+            },
+            {
+              "id": "thanks",
+              "text": "多谢。",
+              "next": "end"
+            }
+          ],
+          "tasks": {
+            "text": "采药、挖矿、喂灵兽，都是 earns 灵石的好活计。",
+            "choices": [
+              {
+                "id": "ok",
+                "text": "了解。",
+                "next": "end"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "fairy_xue",
+      "name": "雪仙子",
+      "title": "冰宫圣女",
+      "level": "元婴期",
+      "personality": "冷傲、高洁",
+      "relationship": 10,
+      "default_dialogue": "greeting",
+      "dialogues": {
+        "greeting": {
+          "text": "凡人，你为何出现在我面前？",
+          "choices": [
+            {
+              "id": "greet",
+              "text": "仙子恕罪，弟子失礼。",
+              "next": "end",
+              "rel_delta": 3
+            },
+            {
+              "id": "ask",
+              "text": "仙子可否指点迷津？",
+              "next": "advice",
+              "rel_delta": -2
+            }
+          ],
+          "advice": {
+            "text": "修炼之道，不在外物，而在内心。",
+            "choices": [
+              {
+                "id": "thanks",
+                "text": "受教。",
+                "next": "end"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "merchant_li",
+      "name": "李商",
+      "title": "行脚商人",
+      "level": "筑基期",
+      "personality": "精明、圆滑",
+      "relationship": 25,
+      "default_dialogue": "greeting",
+      "dialogues": {
+        "greeting": {
+          "text": "客官，看看我的货，件件都是好东西！",
+          "choices": [
+            {
+              "id": "browse",
+              "text": "让我看看。",
+              "next": "shop",
+              "rel_delta": 1
+            },
+            {
+              "id": "leave",
+              "text": "下次吧。",
+              "next": "end"
+            }
+          ],
+          "shop": {
+            "text": "灵草、丹药、法器，应有尽有。",
+            "choices": [
+              {
+                "id": "buy",
+                "text": "购买灵草",
+                "next": "end"
+              },
+              {
+                "id": "leave",
+                "text": "离开",
+                "next": "end"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "elder_zhang",
+      "name": "张长老",
+      "title": "丹房长老",
+      "level": "金丹期",
+      "personality": "温和、博学",
+      "relationship": 35,
+      "default_dialogue": "greeting",
+      "dialogues": {
+        "greeting": {
+          "text": "丹道一途，需耐心与天赋并重。",
+          "choices": [
+            {
+              "id": "learn",
+              "text": "长老可否教我炼丹？",
+              "next": "teach",
+              "rel_delta": 5
+            },
+            {
+              "id": "ask",
+              "text": "丹药有何妙用？",
+              "next": "info"
+            }
+          ],
+          "teach": {
+            "text": "先从聚气丹学起，需灵草与灵泉。",
+            "choices": [
+              {
+                "id": "ok",
+                "text": "弟子明白了。",
+                "next": "end"
+              }
+            ]
+          },
+          "info": {
+            "text": "丹药可助修炼、疗伤、解毒，是修士必备。",
+            "choices": [
+              {
+                "id": "ok",
+                "text": "了解。",
+                "next": "end"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "demon_lord",
+      "name": "血魔",
+      "title": "魔道魁首",
+      "level": "化神期",
+      "personality": "阴险、残暴",
+      "relationship": -20,
+      "default_dialogue": "greeting",
+      "dialogues": {
+        "greeting": {
+          "text": "哼，又是一个送死的正道修士。",
+          "choices": [
+            {
+              "id": "fight",
+              "text": "魔头，受死！",
+              "next": "battle",
+              "rel_delta": -5
+            },
+            {
+              "id": "talk",
+              "text": "魔头，可否谈谈？",
+              "next": "negotiate",
+              "rel_delta": 2
+            }
+          ],
+          "battle": {
+            "text": "那就来吧！",
+            "choices": [
+              {
+                "id": "ok",
+                "text": "战！",
+                "next": "end"
+              }
+            ]
+          },
+          "negotiate": {
+            "text": "谈？你有什么资格与我谈？",
+            "choices": [
+              {
+                "id": "leave",
+                "text": "告辞。",
+                "next": "end"
+              }
+            ]
+          }
         }
       }
     }
