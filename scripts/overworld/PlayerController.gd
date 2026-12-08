@@ -1,44 +1,48 @@
 extends CharacterBody2D
 
-# 玩家控制器（Godot 4）：四向行走动画 + 奇遇触发
+# 玩家控制器（Godot 4）：AnimationTree 状态机 + 四向行走动画 + 奇遇触发
 
 @export var speed: float = 200.0
 @export var world_bounds_min := Vector2(24, 24)
 @export var world_bounds_max := Vector2(1000, 680)
 
-const FRAME_TIME := 0.11
-const DIRS := ["down", "up", "walk_side", "walk_left"]
-const FRAME_COUNT := 4
-const PREFIX := "res://assets/sprites/actor/oga/"
-
 var steps_moved: int = 0
 var _facing: String = "down"
-var _anim_time: float = 0.0
-var _frame: int = 0
 var _moving: bool = false
+var _anim_tree: AnimationTree = null
+var _state_machine: AnimationNodeStateMachinePlayback = null
+var _anim_player: AnimationPlayer = null
 var _sprite: AnimatedSprite2D = null
 
 func _ready() -> void:
+	_anim_player = get_node_or_null("AnimationPlayer")
 	_sprite = get_node_or_null("Sprite")
-	if _sprite == null:
-		return
-	var frames := SpriteFrames.new()
-	var mapping := {
-		"down": "walk_down",
-		"up": "walk_up",
-		"walk_side": "walk_side",
-		"walk_left": "walk_left",
-	}
-	for d in DIRS:
-		frames.add_animation(d)
-		frames.set_animation_speed(d, 9.0)
-		for i in range(FRAME_COUNT):
-			frames.add_frame(d, load("%s%s_%d.png" % [PREFIX, mapping[d], i]))
-	frames.remove_animation("default")
-	_sprite.sprite_frames = frames
-	_sprite.offset = Vector2(0, -8)
-	_sprite.play("down")
-	_sprite.stop()
+	_anim_tree = get_node_or_null("AnimationTree")
+	if _anim_tree:
+		_anim_tree.active = true
+		_state_machine = _anim_tree.get("parameters/playback")
+	_setup_animations()
+
+func _setup_animations() -> void:
+	# 用 AnimatedSprite2D 的 SpriteFrames 作为数据源，配合 AnimationTree
+	if _anim_player and _sprite and _sprite.sprite_frames:
+		var frames = _sprite.sprite_frames
+		# 为每个方向创建动画
+		for anim_name in frames.get_animation_list():
+			if anim_name == "default":
+				continue
+			_anim_player.add_animation(anim_name, frames.get_animation(anim_name))
+		# 添加 idle 动画（走路第 0 帧）
+		for d in ["down", "up", "walk_side", "walk_left"]:
+			if frames.has_animation(d) and frames.get_frame_count(d) > 0:
+				var idle_name = d + "_idle"
+				var anim = Animation.new()
+				anim.length = 0.1
+				anim.loop_mode = Animation.LOOP_LINEAR
+				track = anim.add_track(Animation.TYPE_VALUE)
+				anim.track_set_path(track, "Sprite:frame")
+				anim.track_insert_key(track, 0.0, 0)
+				_anim_player.add_animation(idle_name, anim)
 
 func _physics_process(delta: float) -> void:
 	var dir := Vector2.ZERO
@@ -53,11 +57,9 @@ func _physics_process(delta: float) -> void:
 
 	_moving = dir != Vector2.ZERO
 	if not _moving:
-		_anim_time = 0.0
-		_frame = 0
-		if _sprite != null:
-			_sprite.stop()
-			_sprite.frame = 0
+		velocity = Vector2.ZERO
+		move_and_slide()
+		_transition_to_idle()
 		return
 
 	velocity = dir.normalized() * speed
@@ -72,13 +74,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		_facing = "up"
 
-	_anim_time += delta
-	if _anim_time >= FRAME_TIME:
-		_anim_time = 0.0
-		_frame = 1 - _frame
-	if _sprite != null:
-		_sprite.play(_facing)
-		_sprite.frame = _frame
+	_transition_to_walk()
 
 	steps_moved += 1
 	var gs := get_node("/root/GameState")
@@ -87,3 +83,11 @@ func _physics_process(delta: float) -> void:
 		steps_moved, gs.current_location, gs.time_of_day, gs.blood_power)
 	if not encounter.is_empty():
 		get_node("/root/EventBus").encounter_triggered.emit(encounter)
+
+func _transition_to_walk() -> void:
+	if _state_machine:
+		_state_machine.travel(_facing)
+
+func _transition_to_idle() -> void:
+	if _state_machine:
+		_state_machine.travel(_facing + "_idle")
