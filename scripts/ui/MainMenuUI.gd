@@ -14,7 +14,7 @@ func _ready() -> void:
 	quit_button.pressed.connect(_on_quit_button_pressed)
 	load_button.disabled = not get_node("/root/SaveManager").has_save()
 	start_button.grab_focus()
-	get_node("/root/AudioManager").play_bgm_main()
+	get_node("/root/AudioManager").play_bgm("menu")
 
 func _on_start_button_pressed() -> void:
 	get_node("/root/AudioManager").play_sfx_name("click")
